@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Git星探 · 像刷小红书一样刷 GitHub</title>
+  <meta name="theme-color" content="#ff2442">
+  <meta name="description" content="Git星探：用刷小红书的方式发现 GitHub 开源项目。发现、热榜、收藏，一眼看到今天最火的开源好物。">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="logo" data-action="nav" data-tab="discover" aria-label="Git星探首页">
+        <img src="icon.svg" alt="" width="32" height="32">
+        <span class="logo-text">Git星探</span>
+      </button>
+
+      <nav class="tabs" aria-label="主导航">
+        <button class="tab" data-nav="discover" data-action="nav" data-tab="discover">发现</button>
+        <button class="tab" data-nav="hot" data-action="nav" data-tab="hot">热榜</button>
+        <button class="tab" data-nav="ai" data-action="nav" data-tab="ai">AI</button>
+        <button class="tab" data-nav="favorites" data-action="nav" data-tab="favorites">收藏</button>
+        <button class="tab" data-nav="me" data-action="nav" data-tab="me">我的</button>
+      </nav>
+
+      <button class="search-trigger" data-action="open-search" aria-label="搜索项目">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+        <span class="search-trigger-text">搜项目、语言、话题</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="view" class="page"></main>
+
+  <nav class="bottom-nav" aria-label="底部导航">
+    <button class="bnav" data-nav="discover" data-action="nav" data-tab="discover">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>
+      <span>发现</span>
+    </button>
+    <button class="bnav" data-nav="hot" data-action="nav" data-tab="hot">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1-.5-2-.5-2 2 1 4.5 3 4.5 6a7 7 0 1 1-14 0c0-4 4-6 7-13z"></path></svg>
+      <span>热榜</span>
+    </button>
+    <button class="bnav" data-nav="ai" data-action="nav" data-tab="ai">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M11 3.5l1.6 4.4L17 9.5l-4.4 1.6L11 15.5l-1.6-4.4L5 9.5l4.4-1.6z"></path><path d="M18.5 14l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"></path></svg>
+      <span>AI</span>
+    </button>
+    <button class="bnav" data-nav="favorites" data-action="nav" data-tab="favorites">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"></path></svg>
+      <span>收藏</span>
+    </button>
+    <button class="bnav" data-nav="me" data-action="nav" data-tab="me">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5"></path></svg>
+      <span>我的</span>
+    </button>
+  </nav>
+
+  <div id="overlay-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+
+  <script src="vendor/marked.umd.js"></script>
+  <script src="vendor/purify.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
