@@ -1569,9 +1569,27 @@
         { role: "system", content: system },
         { role: "user", content: context }
       ];
-      const out = useKey
-        ? await callAI(messages, { maxTokens: 600, temperature: 0.3 })
-        : await pollinationsChat(messages, 650);
+      let out = "";
+      if (useKey) {
+        out = await callAI(messages, { maxTokens: 600, temperature: 0.3 });
+      } else {
+        try {
+          out = await pollinationsChat(messages, 650);
+        } catch (err) {
+          if (!err || !err.freeCooldown) throw err;
+          let waitMs = 0;
+          try { waitMs = Math.max(0, Number(localStorage.getItem(LS.zhCooldown) || 0) - Date.now()) + 800; } catch (e) { waitMs = 0; }
+          if (waitMs <= 0 || waitMs > 60000) throw err;
+          const panelWait = $("#ai-explain");
+          if (panelWait) {
+            panelWait.innerHTML = '<div class="ai-explain-head"><b>✨ 中文解读</b></div>' +
+              '<div class="readme-loading"><span class="spin"></span>免费 AI 服务冷却中，约 ' + Math.ceil(waitMs / 1000) + " 秒后自动生成中文解读…（配置 DeepSeek 密钥可立即生成）</div>";
+          }
+          await new Promise((r) => setTimeout(r, waitMs));
+          if (!state.detail || state.detail.id !== repo.id) return;
+          out = await pollinationsChat(messages, 650);
+        }
+      }
       if (!state.detail || state.detail.id !== repo.id) return;
       cacheSet(cacheKey, out);
       const panel2 = $("#ai-explain");
