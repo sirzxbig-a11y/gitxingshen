@@ -47,6 +47,18 @@ const server = http.createServer(async (req, res) => {
 
   await new Promise((r) => setTimeout(r, 450));
 
+  if (system.indexOf("英译中翻译") >= 0) {
+    console.log("[mock-ai] 翻译项目简介");
+    let items = [];
+    try { items = JSON.parse(user); } catch (e) { items = []; }
+    if (!Array.isArray(items)) items = [];
+    const map = {};
+    items.forEach((it) => {
+      if (it && it.id != null) map[String(it.id)] = "（Mock 中文翻译）" + String(it.text || "").slice(0, 60) + "……";
+    });
+    return reply(res, JSON.stringify(map));
+  }
+
   if (system.indexOf("GitHub 开源项目搜索助手") >= 0) {
     console.log("[mock-ai] 1/3 生成搜索查询");
     return reply(res, JSON.stringify({
@@ -71,8 +83,20 @@ const server = http.createServer(async (req, res) => {
       "轻量知识库，适合个人与小团队长期使用（Mock 推荐理由）。",
       "支持白板与文档，界面好看，社区活跃（Mock 推荐理由）。"
     ];
+    const zh = {
+      "AppFlowy-IO/AppFlowy": { name: "AppFlowy 团队笔记", desc: "开源、可自托管的团队工作区与笔记工具，支持 AI 协作。", tags: ["开源笔记", "知识库", "自托管"] },
+      "usememos/memos": { name: "Memos 轻量笔记", desc: "一条条短笔记的轻量记录工具，适合个人快速记下想法。", tags: ["轻量笔记", "自托管", "隐私"] },
+      "laurent22/joplin": { name: "Joplin 加密笔记", desc: "注重隐私的跨平台笔记应用，支持多端同步与离线使用。", tags: ["笔记应用", "端到端加密", "多平台"] },
+      "siyuan-note/siyuan": { name: "思源笔记", desc: "本地优先的个人知识库，支持块引用、双向链接和思源强大的编辑体验。", tags: ["知识管理", "双向链接", "本地优先"] },
+      "logseq/logseq": { name: "Logseq 大纲笔记", desc: "以大纲和双向链接为核心的知识管理工具，适合搭建个人知识网络。", tags: ["大纲笔记", "知识网络", "开源"] },
+      "toeverything/AFFiNE": { name: "AFFiNE 全能工作区", desc: "把文档、白板和数据库放在一起的开源工作区，支持 AI 辅助。", tags: ["工作区", "白板", "开源"] },
+      "TriliumNext/Trilium": { name: "Trilium 层次笔记", desc: "面向个人知识库的层次化笔记应用，适合长期整理海量资料。", tags: ["知识库", "层次笔记", "自托管"] }
+    };
     return reply(res, JSON.stringify({
-      picks: names.map((name, i) => ({ full_name: name, reason: reasons[i % reasons.length] }))
+      picks: names.map((name, i) => {
+        const z = zh[name] || { name: "开源项目 " + name.split("/")[1], desc: "一个值得关注的开源项目（Mock 中文简介）。", tags: ["开源", "工具", "推荐"] };
+        return { full_name: name, name_zh: z.name, desc_zh: z.desc, reason: reasons[i % reasons.length], tags_zh: z.tags };
+      })
     }));
   }
 

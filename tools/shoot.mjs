@@ -79,8 +79,19 @@ try {
     ? { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false }
     : { width: 390, height: 844, deviceScaleFactor: 2, mobile: true };
   await send("Emulation.setDeviceMetricsOverride", viewport);
+  const mock = process.env.MOCK_AI_URL || "http://127.0.0.1:5180";
+  if (mode === "ai" || mode === "ai-mobile") {
+    await send("Page.addScriptToEvaluateOnNewDocument", {
+      source: `try { localStorage.setItem("gxs.aiCfg", JSON.stringify({ key: "sk-demo", model: "mock-ai", base: ${JSON.stringify(mock)} })); } catch (e) {}`
+    });
+  }
   await send("Page.navigate", { url: APP_URL });
   await waitFor(`document.querySelectorAll(".card").length > 0 && !document.querySelector(".sk-card")`, 45000);
+  if (mode === "desktop" || mode === "mobile") {
+    // 等简介自动翻成中文（没有密钥时走免费翻译，可能要十几秒）
+    await waitFor(`(() => { const d = [...document.querySelectorAll(".card-desc")]; return d.length >= 8 && !document.querySelector(".zh-progress") && d.filter((e) => /[\\u4e00-\\u9fa5]/.test(e.innerText)).length >= Math.min(d.length, 8); })()`, 100000).catch(() => {});
+    await sleep(800);
+  }
 
   let outFile;
   if (mode === "desktop") {
@@ -99,14 +110,11 @@ try {
     await waitFor(`!!document.querySelector(".card")`, 5000);
     await evaluate(`document.querySelector(".card").click()`);
     await waitFor(`(() => { const el = document.querySelector("#readme"); return el && !el.querySelector(".readme-loading") && el.innerText.trim().length > 0; })()`, 45000);
+    await waitFor(`(() => { const el = document.querySelector(".modal .modal-desc"); return el && /[\\u4e00-\\u9fa5]/.test(el.innerText); })()`, 60000).catch(() => {});
     await evaluate(`(() => { const m = document.querySelector(".modal"); if (m) m.scrollTop = 0; })()`);
     await sleep(1500);
     outFile = path.join(root, isMobile ? "preview-detail-mobile.png" : "preview-detail.png");
   } else if (mode === "ai" || mode === "ai-mobile") {
-    const mock = process.env.MOCK_AI_URL || "http://127.0.0.1:5180";
-    await evaluate(`localStorage.setItem("gxs.aiCfg", JSON.stringify({ key: "sk-demo", model: "mock-ai", base: ${JSON.stringify(mock)} }))`);
-    await send("Page.navigate", { url: APP_URL });
-    await waitFor(`document.querySelectorAll(".card").length > 0 && !document.querySelector(".sk-card")`, 45000);
     await evaluate(`document.querySelector('.tabs .tab[data-nav="ai"]').click()`);
     await waitFor(`!!document.querySelector("#ai-input")`, 10000);
     await evaluate(`(() => {
