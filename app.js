@@ -327,7 +327,11 @@
   let zhWorking = false;
 
   function isEnglishDesc(text) {
-    return !!text && /[A-Za-z]{4,}/.test(text) && !/[\u4e00-\u9fa5]/.test(text);
+    if (!text || !/[A-Za-z]{4,}/.test(text)) return false;
+    const cjk = (text.match(/[\u4e00-\u9fa5]/g) || []).length;
+    if (cjk === 0) return true;
+    // 中英混排、英文内容较多的简介也翻译成中文
+    return (text.match(/[A-Za-z]{3,}/g) || []).length >= 6;
   }
   function getZhCached(repo) {
     if (!repo || !repo.description) return null;
