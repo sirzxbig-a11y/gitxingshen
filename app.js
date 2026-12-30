@@ -340,16 +340,30 @@
     if (obj) return obj.zh;
     return (repo && repo.descZh) || "";
   }
+  function deriveZhTitle(zh) {
+    let s = String(zh || "")
+      .replace(/\[[^\]]*\]/g, " ")
+      .replace(/[#>*_`]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    const first = s.split(/[。！？!?；;]/)[0].trim() || s;
+    return first.length > 20 ? first.slice(0, 20).trim() + "…" : first;
+  }
   function getZhTitle(repo) {
     const obj = getZhCached(repo);
     if (obj && obj.title) return obj.title;
-    return (repo && repo.titleZh) || "";
+    if (repo && repo.titleZh) return repo.titleZh;
+    const zh = (obj && obj.zh) || (repo && repo.descZh) || "";
+    return zh ? deriveZhTitle(zh) : "";
   }
   function setZh(repo, zh, title) {
     if (!repo || !repo.description || !zh) return;
     const old = getZhCached(repo);
-    const titleZh = title != null ? String(title).trim().slice(0, 30) : ((old && old.title) || (repo && repo.titleZh) || "");
-    cacheSet(LS.zh + repo.id, { d: repo.description, zh: String(zh).trim().slice(0, 400), title: titleZh });
+    const cleanZh = String(zh).trim().slice(0, 400);
+    const given = title != null ? String(title).trim() : "";
+    const oldTitle = (old && old.title) || (repo && repo.titleZh) || "";
+    const titleZh = (given || oldTitle || deriveZhTitle(cleanZh)).slice(0, 30);
+    cacheSet(LS.zh + repo.id, { d: repo.description, zh: cleanZh, title: titleZh });
   }
   function needsZh(repo) {
     if (!repo || !repo.description) return false;
