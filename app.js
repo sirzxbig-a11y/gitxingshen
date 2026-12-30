@@ -394,6 +394,7 @@
       });
       if (res.ok) data = await res.json().catch(() => null);
     } catch (e) {
+      try { localStorage.removeItem(LS.zhCooldown); } catch (err) { /* ignore */ }
       if (e && e.name === "AbortError") throw new Error("免费 AI 服务响应超时，请稍后再试，或配置 DeepSeek 密钥");
       throw new Error("免费 AI 服务连接失败，请稍后再试，或配置 DeepSeek 密钥");
     } finally {
@@ -401,6 +402,7 @@
     }
     if (!res.ok) {
       if (res.status === 402) throw new Error("免费 AI 服务正在限流，请稍等一会儿再试，或配置 DeepSeek 密钥");
+      try { localStorage.removeItem(LS.zhCooldown); } catch (e) { /* ignore */ }
       throw new Error("免费 AI 服务暂时不可用（" + res.status + "）");
     }
     const text = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
@@ -408,35 +410,41 @@
     return String(text).trim();
   }
 
+  function applyTranslationMap(batch, map) {
+    let count = 0;
+    batch.forEach((r) => {
+      const v = map[String(r.id)];
+      if (v && typeof v === "object") {
+        const d = String(v.d || v.desc || "").trim();
+        const t = String(v.t || v.title || "").trim();
+        if (d) { setZh(r, d, t); count++; }
+      } else if (typeof v === "string" && v.trim()) {
+        setZh(r, v);
+        count++;
+      }
+    });
+    return count;
+  }
+
   async function translateWithAI(batch) {
     const payload = batch.map((r) => ({ id: r.id, text: (r.description || "").slice(0, 360) }));
-    const sys = "你是专业的英译中翻译。把每条 GitHub 项目简介翻译成自然、简洁的简体中文。只输出一个 JSON 对象，键是 id（字符串），值是中文译文；不要输出解释、代码块或其他文字。保留产品名、人名、技术名词原文，不要添加原文没有的信息。";
+    const sys = "你是专业的英译中科技编辑。为每条 GitHub 项目简介生成：t（中文标题，6~16 个字，概括项目是做什么的，例如「开源视频剪辑工具」，不要只是音译项目名）；d（中文简介，自然简洁，不超过 50 字，忠实原文，不添加原文没有的信息）。只输出一个 JSON 对象，键是 id（字符串），值是 {\"t\":\"…\",\"d\":\"…\"}，不要输出解释、代码块或其他文字。保留产品名、人名、技术名词原文。";
     const out = await callAI([
       { role: "system", content: sys },
       { role: "user", content: JSON.stringify(payload) }
-    ], { maxTokens: 3400, temperature: 0.2 });
+    ], { maxTokens: 4096, temperature: 0.2 });
     const parsed = parseJsonLoose(out);
     const map = parsed && typeof parsed === "object" ? parsed : {};
-    let count = 0;
-    batch.forEach((r) => {
-      const v = map[String(r.id)];
-      if (typeof v === "string" && v.trim()) { setZh(r, v); count++; }
-    });
-    if (!count) throw new Error("AI 翻译结果为空");
+    if (!applyTranslationMap(batch, map)) throw new Error("AI 翻译结果为空");
   }
 
   async function translateWithPollinations(batch) {
-    const payload = batch.map((r) => ({ id: r.id, text: (r.description || "").slice(0, 280) }));
-    const prompt = "你是翻译。把以下 JSON 里每条 GitHub 项目简介翻译成简洁自然的简体中文。只输出一个 JSON 对象（键是 id 字符串，值是中文译文），不要输出解释、Markdown 或代码块。保留产品名、人名、技术名词原文，不要添加原文没有的信息。\n" + JSON.stringify(payload);
+    const payload = batch.map((r) => ({ id: r.id, text: (r.description || "").slice(0, 260) }));
+    const prompt = "你是中文科技编辑。为下面 JSON 里每条 GitHub 项目简介生成：t（中文标题，6~16 个字，概括项目是做什么的，例如「开源视频剪辑工具」，不要只是音译项目名）；d（中文简介，自然简洁，不超过 50 字，忠实原文，不添加原文没有的信息）。只输出一个 JSON 对象（键是 id 字符串，值是 {\"t\":\"…\",\"d\":\"…\"}），不要输出解释、Markdown 或代码块。保留产品名、人名、技术名词原文。\n" + JSON.stringify(payload);
     const out = await pollinationsChat([{ role: "user", content: prompt }], 4096);
     const parsed = parseJsonLoose(out);
     const map = parsed && typeof parsed === "object" ? parsed : {};
-    let count = 0;
-    batch.forEach((r) => {
-      const v = map[String(r.id)];
-      if (typeof v === "string" && v.trim()) { setZh(r, v); count++; }
-    });
-    if (!count) throw new Error("免费翻译结果为空");
+    if (!applyTranslationMap(batch, map)) throw new Error("免费翻译结果为空");
   }
 
   function todayStr() {
@@ -491,10 +499,30 @@
       left = left.filter(needsZh);
       if (!left.length) { state.zhUnavailable = false; return; }
     }
-    try { await translateWithPollinations(left); } catch (e) { /* 冷却中或服务不可用，换下一个 */ }
+    try {
+      await translateWithPollinations(left);
+    } catch (e) {
+      if (e && e.freeCooldown) {
+        // 冷却中：先试免费翻译接口，剩下的等冷却结束自动继续
+        await translateWithMyMemory(left);
+        left = left.filter(needsZh);
+        if (left.length) {
+          let waitMs = 0;
+          try { waitMs = Math.max(0, Number(localStorage.getItem(LS.zhCooldown) || 0) - Date.now()) + 800; } catch (err) { waitMs = 0; }
+          if (waitMs > 0 && waitMs <= 65000) {
+            state.zhWaitText = "免费翻译冷却中，约 " + Math.ceil(waitMs / 1000) + " 秒后自动继续…";
+            if (["discover", "hot", "search", "favorites", "ai"].indexOf(state.view) >= 0) render();
+            await new Promise((r) => setTimeout(r, waitMs));
+            state.zhWaitText = "";
+            try { await translateWithPollinations(left); } catch (err2) { /* 忽略，交给下面兜底 */ }
+          }
+        }
+      }
+    }
     left = left.filter(needsZh);
     if (left.length) await translateWithMyMemory(left);
     left = left.filter(needsZh);
+    state.zhWaitText = "";
     state.zhUnavailable = left.length > 0;
   }
 
@@ -644,6 +672,7 @@
       seq: 0
     },
     zhUnavailable: false,
+    zhWaitText: "",
     detail: null,
     searchOpen: false,
     meHistoryOpen: true
@@ -895,22 +924,27 @@
   }
 
   function viewFeed(empty) {
+    const requiresZh = !state.aiCfg.browserTranslate && state.aiCfg.translate !== false;
+    const ready = requiresZh ? feed.items.filter((it) => !needsZh(it)) : feed.items;
+    const pendingCount = feed.items.length - ready.length;
     let cards = "";
     if (feed.items.length === 0 && feed.loading) {
       cards = skeletons(8);
     } else {
-      cards = feed.items.map(cardHTML).join("");
+      cards = ready.map(cardHTML).join("");
       if (feed.loading) cards += skeletons(4);
+      else if (pendingCount > 0) cards += skeletons(Math.min(pendingCount, 8));
     }
-    const hasPendingZh = !state.aiCfg.browserTranslate && state.aiCfg.translate !== false && feed.items.some(needsZh);
+    const hasPendingZh = pendingCount > 0;
     let html = "";
     if (state.aiCfg.browserTranslate) {
       html += '<div class="zh-banner browser-mode-banner"><span>当前是「浏览器插件翻译」模式：页面保留英文原文，不自带翻译。请点浏览器自带的翻译按钮 / 右键「翻译成中文」，或打开你的 Google 翻译插件来翻译本页。</span></div>';
     } else if (hasPendingZh && !state.zhUnavailable) {
-      html += '<div class="zh-progress"><span class="spin"></span>正在把英文简介翻译成中文…（第一次需要几秒，之后会记住）</div>';
+      html += '<div class="zh-progress"><span class="spin"></span>正在把获取到的英文内容翻译成中文后再展示…（第一次需要几秒，之后会记住）' + (pendingCount ? " 还有 " + pendingCount + " 条" : "") + (state.zhWaitText ? " " + esc(state.zhWaitText) : "") + "</div>";
     }
     if (state.zhUnavailable && hasPendingZh) {
-      html += '<div class="zh-banner"><span>有些英文简介还没翻译出来：免费翻译有频率 / 额度限制。到「我的」配置 DeepSeek 密钥后，会自动把简介翻成中文。</span>' +
+      html += '<div class="zh-banner"><span>有 ' + pendingCount + ' 条内容还没翻译出来：免费翻译有频率 / 额度限制。可以点「重试翻译」，或到「我的」配置 DeepSeek 密钥。</span>' +
+        '<button class="btn btn-ghost btn-sm" data-action="retry-translations">重试翻译</button>' +
         '<button class="btn btn-primary btn-sm" data-action="nav" data-tab="me">去配置</button></div>';
     }
     html += '<div class="masonry" id="grid">' + cards + "</div>";
@@ -920,7 +954,7 @@
     }
     if (feed.error) {
       html += errorHTML(feed.error);
-    } else if (!feed.loading && feed.items.length > 0) {
+    } else if (!feed.loading && feed.items.length > 0 && pendingCount === 0) {
       if (feed.done) {
         html += '<div class="end-note">— 已经到底啦，换一批看看别的 —</div>';
       } else {
@@ -2248,6 +2282,10 @@
     } else if (action === "retry") {
       feed.error = null;
       loadNextPage();
+    } else if (action === "retry-translations") {
+      state.zhUnavailable = false;
+      kickTranslations(feed.items);
+      render();
     } else if (action === "like") {
       toggleLike(Number(el.getAttribute("data-id")));
     } else if (action === "save") {
