@@ -494,7 +494,7 @@
   }
 
   function kickTranslations(repos) {
-    if (!state.aiCfg || state.aiCfg.translate === false) return;
+    if (!state.aiCfg || state.aiCfg.browserTranslate || state.aiCfg.translate === false) return;
     (repos || []).forEach((r) => {
       if (!r || r.id == null) return;
       if (!needsZh(r)) return;
@@ -540,7 +540,8 @@
       base: "https://api.deepseek.com",
       translate: true,
       autoExplain: true,
-      mmEmail: ""
+      mmEmail: "",
+      browserTranslate: false
     };
   }
   function loadAiCfg() {
@@ -553,13 +554,19 @@
       base: typeof saved.base === "string" && saved.base.trim() ? saved.base.trim() : def.base,
       translate: saved.translate !== false,
       autoExplain: saved.autoExplain !== false,
-      mmEmail: typeof saved.mmEmail === "string" ? saved.mmEmail.trim() : ""
+      mmEmail: typeof saved.mmEmail === "string" ? saved.mmEmail.trim() : "",
+      browserTranslate: saved.browserTranslate === true
     };
   }
   function loadAiLast() {
     const l = lsGet(LS.aiLast, null);
     if (!l || typeof l !== "object" || !Array.isArray(l.results)) return null;
     return l;
+  }
+  function applyTranslateMode() {
+    const bt = !!(state.aiCfg && state.aiCfg.browserTranslate);
+    try { document.documentElement.lang = bt ? "en" : "zh-CN"; } catch (e) { /* ignore */ }
+    document.body.classList.toggle("browser-translate", bt);
   }
 
   const state = {
@@ -729,13 +736,15 @@
   // ============================================================
   function cardHTML(repo, opts) {
     opts = opts || {};
+    const browserMode = !!state.aiCfg.browserTranslate;
     const liked = !!state.likes[repo.id];
     const saved = !!state.favorites[repo.id];
     const topics = (repo.topics || []).slice(0, 4);
-    const zhDesc = getZh(repo);
+    const zhDesc = browserMode && !opts.descZh ? "" : getZh(repo);
     const translated = !!(opts.descZh || zhDesc);
     const descText = opts.descZh || zhDesc || repo.description || "";
     const titleText = descText || "这个项目还没有写简介";
+    const langAttr = browserMode && !opts.descZh && isEnglishDesc(descText) ? ' lang="en"' : "";
     const tags = Array.isArray(opts.tagsZh) && opts.tagsZh.length
       ? opts.tagsZh.slice(0, 4).map((t) => '<span class="tag">#' + esc(t) + "</span>").join("")
       : topics.map((t) => '<button class="tag" data-action="topic" data-topic="' + esc(t) + '">#' + esc(t) + "</button>").join("");
@@ -749,7 +758,7 @@
           '<span class="card-badges"><span class="pill star-pill">★ ' + fmtNum(repo.stargazers_count) + "</span>" + langPill + "</span>" +
         "</div>" +
         (opts.nameZh ? '<div class="card-zh-name">✨ ' + esc(opts.nameZh) + "</div>" : "") +
-        '<h3 class="card-title' + (descText ? "" : " empty") + '"' + (translated && repo.description ? ' title="' + esc(repo.description) + '"' : "") + ">" + esc(titleText) + "</h3>" +
+        '<h3 class="card-title' + (descText ? "" : " empty") + '"' + langAttr + (translated && repo.description ? ' title="' + esc(repo.description) + '"' : "") + ">" + esc(titleText) + "</h3>" +
         (opts.reason ? '<div class="ai-reason"><b>✨ AI 推荐</b><span>' + esc(opts.reason) + "</span></div>" : "") +
         (tags ? '<div class="card-tags">' + tags + "</div>" : "") +
         '<div class="card-foot">' +
@@ -804,9 +813,11 @@
       cards = feed.items.map(cardHTML).join("");
       if (feed.loading) cards += skeletons(4);
     }
-    const hasPendingZh = state.aiCfg.translate !== false && feed.items.some(needsZh);
+    const hasPendingZh = !state.aiCfg.browserTranslate && state.aiCfg.translate !== false && feed.items.some(needsZh);
     let html = "";
-    if (hasPendingZh && !state.zhUnavailable) {
+    if (state.aiCfg.browserTranslate) {
+      html += '<div class="zh-banner browser-mode-banner"><span>当前是「浏览器插件翻译」模式：页面保留英文原文，不自带翻译。请点浏览器自带的翻译按钮 / 右键「翻译成中文」，或打开你的 Google 翻译插件来翻译本页。</span></div>';
+    } else if (hasPendingZh && !state.zhUnavailable) {
       html += '<div class="zh-progress"><span class="spin"></span>正在把英文简介翻译成中文…（第一次需要几秒，之后会记住）</div>';
     }
     if (state.zhUnavailable && hasPendingZh) {
@@ -961,6 +972,7 @@
         "</div>" +
         '<label class="check-row"><input type="checkbox" name="translate"' + (aiCfg.translate !== false ? " checked" : "") + "> 自动把英文简介和项目说明翻译成中文</label>" +
         '<label class="check-row"><input type="checkbox" name="autoExplain"' + (aiCfg.autoExplain !== false ? " checked" : "") + "> 打开项目时自动生成中文解读（填了密钥才自动）</label>" +
+        '<label class="check-row"><input type="checkbox" name="browserTranslate"' + (aiCfg.browserTranslate ? " checked" : "") + "> 用浏览器插件翻译（页面保留英文原文，不自带翻译、不调用翻译接口）</label>" +
         '<details class="ai-advanced"' + (advancedOpen ? " open" : "") + ">" +
           "<summary>高级设置（模型 / 接口地址 / 免费翻译邮箱）</summary>" +
           '<label>模型<input name="model" type="text" value="' + esc(aiCfg.model) + '" spellcheck="false"></label>' +
@@ -968,6 +980,7 @@
           '<label>免费翻译联系邮箱（可选，填了后 MyMemory 免费额度从 5000 提到 50000 字符 / 天）<input name="mmEmail" type="email" placeholder="you@example.com" value="' + esc(aiCfg.mmEmail || "") + '" spellcheck="false"></label>' +
         "</details>" +
       "</form>" +
+      '<p class="hint">勾选「用浏览器插件翻译」后：简介和项目说明会保持英文原文，请点 Chrome / Edge 自带的翻译按钮，或用 Google 翻译扩展翻译本页；本站不再自动调用翻译服务。AI 找项目和「中文解读」只有你手动点击时才会调用接口。</p>' +
       '<p class="hint">还没有密钥？到 <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener">DeepSeek 开放平台</a> 创建一个。默认模型 deepseek-flash；如果提示模型不存在，可在高级设置里换成 deepseek-chat。密钥只保存在这个浏览器里，请不要在公共电脑上保存。</p>' +
     "</div>";
     const tokenCard = '<div class="me-card">' +
@@ -1055,10 +1068,12 @@
   // 详情弹层
   // ============================================================
   function detailHTML(repo) {
+    const browserMode = !!state.aiCfg.browserTranslate;
     const liked = !!state.likes[repo.id];
     const saved = !!state.favorites[repo.id];
-    const zhDesc = getZh(repo);
+    const zhDesc = browserMode ? "" : getZh(repo);
     const descShown = zhDesc || repo.description;
+    const langAttr = browserMode && isEnglishDesc(descShown) ? ' lang="en"' : "";
     const tags = (repo.topics || []).map((t) => '<button class="tag" data-action="topic" data-topic="' + esc(t) + '">#' + esc(t) + "</button>").join("");
     const meta = [];
     meta.push('<span class="meta-pill">★ <b>' + fmtNum(repo.stargazers_count) + "</b> 星标</span>");
@@ -1072,7 +1087,7 @@
         '<button class="modal-close" data-action="close-detail" aria-label="关闭">' + ICONS.close + "</button>" +
         '<div class="modal-body">' +
           '<div class="detail-owner">' + esc(repo.owner.login) + " / " + esc(repo.name) + "</div>" +
-          '<h1 class="detail-title' + (descShown ? "" : " empty") + '"' + (zhDesc && repo.description ? ' title="' + esc(repo.description) + '"' : "") + ">" + (descShown ? esc(descShown) : "这个项目还没有写简介。") + "</h1>" +
+          '<h1 class="detail-title' + (descShown ? "" : " empty") + '"' + langAttr + (zhDesc && repo.description ? ' title="' + esc(repo.description) + '"' : "") + ">" + (descShown ? esc(descShown) : "这个项目还没有写简介。") + "</h1>" +
           (zhDesc && repo.description ? '<details class="orig-desc"><summary>查看英文原文</summary><p>' + esc(repo.description) + "</p></details>" : "") +
           (tags ? '<div class="card-tags">' + tags + "</div>" : "") +
           '<div class="detail-meta">' + meta.join("") + "</div>" +
@@ -1084,8 +1099,8 @@
             '<button class="btn btn-ghost" data-action="copy-link" data-url="' + esc(repo.html_url) + '">复制链接</button>' +
           "</div>" +
           '<div class="ai-explain" id="ai-explain"></div>' +
-          '<div class="readme-head"><h3>项目说明</h3>' +
-            '<div class="readme-tabs"><button class="seg-btn active" data-action="readme-lang" data-lang="zh">中文</button><button class="seg-btn" data-action="readme-lang" data-lang="en">英文原文</button></div>' +
+          '<div class="readme-head"><h3>' + (browserMode ? "项目说明（请用浏览器翻译本页）" : "项目说明") + "</h3>" +
+            '<div class="readme-tabs' + (browserMode ? " readme-hidden" : "") + '"><button class="seg-btn active" data-action="readme-lang" data-lang="zh">中文</button><button class="seg-btn" data-action="readme-lang" data-lang="en">英文原文</button></div>' +
           "</div>" +
           '<div class="readme-note" id="readme-zh-note"></div>' +
           '<div class="readme" id="readme-zh"></div>' +
@@ -1133,7 +1148,7 @@
     if (cb) cb.focus();
     loadReadme(repo);
     kickTranslations([repo]);
-    if (state.aiCfg.key && state.aiCfg.autoExplain !== false) {
+    if (state.aiCfg.key && state.aiCfg.autoExplain !== false && !state.aiCfg.browserTranslate) {
       setTimeout(() => {
         if (state.detail && state.detail.id === repo.id) runAiExplain(repo);
       }, 0);
@@ -1156,7 +1171,7 @@
   }
 
   function updateDetailDescription(repo) {
-    if (!state.detail || state.detail.id !== repo.id) return;
+    if (!state.detail || state.detail.id !== repo.id || state.aiCfg.browserTranslate) return;
     const zh = getZh(repo);
     if (!zh) return;
     const el = document.querySelector(".modal .detail-title");
@@ -1577,13 +1592,25 @@
     const enEl = $("#readme-en");
     if (!zhEl || !enEl) return;
     detailReadme = null;
-    zhEl.innerHTML = '<div class="readme-loading"><span class="spin"></span>正在读取并翻译项目说明…</div>';
+    zhEl.innerHTML = '<div class="readme-loading"><span class="spin"></span>' + (state.aiCfg.browserTranslate ? "正在读取项目说明…" : "正在读取并翻译项目说明…") + "</div>";
     enEl.innerHTML = '<div class="readme-loading"><span class="spin"></span>正在读取原文…</div>';
     fetchReadme(repo).then((md) => {
       if (!state.detail || state.detail.id !== repo.id) return;
       const zh2 = $("#readme-zh");
       const en2 = $("#readme-en");
       if (!zh2 || !en2) return;
+      if (state.aiCfg.browserTranslate) {
+        renderReadmeInto(zh2, md, repo);
+        zh2.setAttribute("lang", "en");
+        en2.innerHTML = "";
+        const tabs = $(".modal .readme-tabs");
+        if (tabs) tabs.classList.add("readme-hidden");
+        const note = $("#readme-zh-note");
+        if (note) note.innerHTML = '<span class="readme-status">浏览器翻译模式：请用 Chrome / Edge 的「翻译此网页」或你的 Google 翻译扩展翻译本页。关闭该模式后，重新打开项目即可恢复内置中文翻译。</span>';
+        const head = $(".modal .readme-head h3");
+        if (head) head.textContent = "项目说明（请用浏览器翻译本页）";
+        return;
+      }
       renderReadmeInto(en2, md, repo);
       if (state.aiCfg.translate === false) {
         zh2.innerHTML = '<div class="readme-fail">已关闭自动翻译。可以切换到「英文原文」查看原文，或到「我的」里重新打开「自动把英文简介和项目说明翻译成中文」。</div>';
@@ -2043,6 +2070,7 @@
     state.aiCfg = defaultAiCfg();
     state.ai = { query: "", loading: false, stage: "", error: null, last: null, seq: state.ai.seq + 1 };
     repoIndex.clear();
+    applyTranslateMode();
     toast("本地数据已清空");
     render();
   }
@@ -2123,6 +2151,7 @@
       state.aiCfg = defaultAiCfg();
       state.ai.error = null;
       try { localStorage.removeItem(LS.aiCfg); } catch (e) { /* ignore */ }
+      applyTranslateMode();
       toast("AI 密钥已清除");
       render();
     } else if (action === "readme-more") {
@@ -2179,6 +2208,7 @@
       const baseVal = (f.base && f.base.value || "").trim() || "https://api.deepseek.com";
       const translateVal = !!(f.translate && f.translate.checked);
       const autoExplainVal = !!(f.autoExplain && f.autoExplain.checked);
+      const browserTranslateVal = !!(f.browserTranslate && f.browserTranslate.checked);
       const mmEmailVal = (f.mmEmail && f.mmEmail.value || "").trim();
       if (!/^https?:\/\//i.test(baseVal)) { toast("接口地址需要以 http:// 或 https:// 开头"); return; }
       if (mmEmailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mmEmailVal)) { toast("邮箱格式不太对，可以留空"); return; }
@@ -2188,11 +2218,14 @@
         base: baseVal,
         translate: translateVal,
         autoExplain: autoExplainVal,
-        mmEmail: mmEmailVal
+        mmEmail: mmEmailVal,
+        browserTranslate: browserTranslateVal
       };
       lsSet(LS.aiCfg, state.aiCfg);
       state.ai.error = null;
       state.zhUnavailable = false;
+      if (browserTranslateVal) { zhQueue = []; zhPending.clear(); }
+      applyTranslateMode();
       toast("AI 设置已保存 ✨");
       render();
       kickTranslations(feed.items);
@@ -2230,6 +2263,7 @@
   // 启动
   // ============================================================
   function init() {
+    applyTranslateMode();
     Object.values(state.favorites).forEach((r) => { if (r && r.id != null) repoIndex.set(r.id, r); });
     state.history.forEach((h) => { if (h && h.repo && h.repo.id != null) repoIndex.set(h.repo.id, h.repo); });
     if (state.ai.last && Array.isArray(state.ai.last.results)) {
