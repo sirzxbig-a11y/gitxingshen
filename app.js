@@ -530,6 +530,7 @@
       if (!r) return null;
       r.titleZh = typeof c.titleZh === "string" ? c.titleZh : "";
       r.descZh = typeof c.descZh === "string" ? c.descZh : "";
+      r.introZh = typeof c.introZh === "string" ? c.introZh : "";
       return r;
     }).filter(Boolean);
   }
@@ -1170,7 +1171,7 @@
           '<div class="detail-meta">' + meta.join("") + "</div>" +
           '<div class="detail-actions">' +
             '<a class="btn btn-primary" href="' + esc(repo.html_url) + '" target="_blank" rel="noopener">去 GitHub 看看 ↗</a>' +
-            '<button class="btn btn-ghost" data-action="ai-explain" data-id="' + repo.id + '">✨ 中文解读</button>' +
+            (repo.introZh ? "" : '<button class="btn btn-ghost" data-action="ai-explain" data-id="' + repo.id + '">✨ 中文解读</button>') +
             '<button class="btn btn-ghost' + (liked ? " liked" : "") + '" data-action="like" data-id="' + repo.id + '" data-detail-like aria-pressed="' + liked + '">' + ICONS.heart + " " + (liked ? "已点赞" : "点赞") + "</button>" +
             '<button class="btn btn-ghost' + (saved ? " saved" : "") + '" data-action="save" data-id="' + repo.id + '" data-detail-save aria-pressed="' + saved + '">' + ICONS.bookmark + " " + (saved ? "已收藏" : "收藏") + "</button>" +
             '<button class="btn btn-ghost" data-action="copy-link" data-url="' + esc(repo.html_url) + '">复制链接</button>' +
@@ -1225,7 +1226,7 @@
     if (cb) cb.focus();
     loadReadme(repo);
     kickTranslations([repo]);
-    if (state.aiCfg.key && state.aiCfg.autoExplain !== false && !state.aiCfg.browserTranslate) {
+    if (state.aiCfg.key && state.aiCfg.autoExplain !== false && !state.aiCfg.browserTranslate && !repo.introZh) {
       setTimeout(() => {
         if (state.detail && state.detail.id === repo.id) runAiExplain(repo);
       }, 0);
@@ -1676,13 +1677,39 @@
     const enEl = $("#readme-en");
     if (!zhEl || !enEl) return;
     detailReadme = null;
-    zhEl.innerHTML = '<div class="readme-loading"><span class="spin"></span>' + (state.aiCfg.browserTranslate ? "正在读取项目说明…" : "正在读取并翻译项目说明…") + "</div>";
+    if (repo.introZh) {
+      renderReadmeInto(zhEl, repo.introZh, repo);
+      const note0 = $("#readme-zh-note");
+      if (note0) note0.innerHTML = '<span class="readme-status ok">✓ 内置中文导读 · 打开即中文，不调用翻译接口</span>';
+      enEl.innerHTML = '<div class="readme-loading"><span class="spin"></span>正在读取英文原文…</div>';
+      fetchReadme(repo).then((md) => {
+        if (!state.detail || state.detail.id !== repo.id) return;
+        const en2 = $("#readme-en");
+        if (en2) renderReadmeInto(en2, md, repo);
+      }).catch(() => {
+        if (!state.detail || state.detail.id !== repo.id) return;
+        const en2 = $("#readme-en");
+        if (en2) {
+          en2.innerHTML = '<div class="readme-fail">没有读到英文原文（可能网络不太稳定），不影响上面的中文导读。<br>' +
+            '<a href="' + esc(repo.html_url) + '#readme" target="_blank" rel="noopener">去 GitHub 看项目主页 ↗</a></div>';
+        }
+      });
+      return;
+    }
+    zhEl.innerHTML = '<div class="readme-loading"><span class="spin"></span>' + (repo.introZh || state.aiCfg.browserTranslate ? "正在读取项目说明…" : "正在读取并翻译项目说明…") + "</div>";
     enEl.innerHTML = '<div class="readme-loading"><span class="spin"></span>正在读取原文…</div>';
     fetchReadme(repo).then((md) => {
       if (!state.detail || state.detail.id !== repo.id) return;
       const zh2 = $("#readme-zh");
       const en2 = $("#readme-en");
       if (!zh2 || !en2) return;
+      if (repo.introZh) {
+        renderReadmeInto(en2, md, repo);
+        renderReadmeInto(zh2, repo.introZh, repo);
+        const note = $("#readme-zh-note");
+        if (note) note.innerHTML = '<span class="readme-status ok">✓ 内置中文导读 · 打开即中文，不调用翻译接口</span>';
+        return;
+      }
       if (state.aiCfg.browserTranslate) {
         renderReadmeInto(zh2, md, repo);
         zh2.setAttribute("lang", "en");
@@ -1715,6 +1742,14 @@
       const zh2 = $("#readme-zh");
       const en2 = $("#readme-en");
       if (!zh2) return;
+      if (repo.introZh) {
+        renderReadmeInto(zh2, repo.introZh, repo);
+        const note = $("#readme-zh-note");
+        if (note) note.innerHTML = '<span class="readme-status ok">✓ 内置中文导读 · 打开即中文，不调用翻译接口</span>';
+        if (en2) en2.innerHTML = '<div class="readme-fail">没有读到英文原文（可能网络不太稳定），但上面的中文导读不受影响。<br>' +
+          '<a href="' + esc(repo.html_url) + '#readme" target="_blank" rel="noopener">去 GitHub 看项目主页 ↗</a></div>';
+        return;
+      }
       zh2.innerHTML = '<div class="readme-fail">没有读到这个项目的说明文档（可能不是网页可读的格式，或者网络不太稳定）。<br>' +
         '<a href="' + esc(repo.html_url) + '#readme" target="_blank" rel="noopener">去 GitHub 看项目主页 ↗</a></div>';
       if (en2) en2.innerHTML = zh2.innerHTML;

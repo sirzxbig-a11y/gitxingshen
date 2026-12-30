@@ -99,21 +99,13 @@ try {
   } else if (mode === "mobile") {
     outFile = path.join(root, "preview-mobile.png");
   } else if (mode === "detail" || mode === "detail-mobile") {
-    // 打开一个 README 比较完整的项目，截详情页
-    await evaluate(`(() => {
-      document.querySelector(".search-trigger").click();
-      const input = document.querySelector("#search-input");
-      input.value = "system-design-primer";
-      document.querySelector("#search-form").dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
-    })()`);
-    await waitFor(`document.querySelectorAll(".card").length > 0 && !document.querySelector(".sk-card")`, 30000);
-    await waitFor(`!!document.querySelector(".card")`, 5000);
-    await waitFor(`(() => { const el = document.querySelector(".card .card-title"); return el && /[\\u4e00-\\u9fa5]/.test(el.innerText); })()`, 90000).catch(() => {});
+    // 打开首页第一个「中文精选」项目，展示内置中文导读（不调用翻译接口）
+    await waitFor(`(() => { const el = document.querySelector(".card .card-title"); return el && /[\\u4e00-\\u9fa5]/.test(el.innerText); })()`, 30000).catch(() => {});
     await evaluate(`document.querySelector(".card").click()`);
-    await waitFor(`(() => { const el = document.querySelector("#readme-zh"); return el && !el.querySelector(".readme-loading"); })()`, 60000);
-    await waitFor(`(() => { const n = document.querySelector("#readme-zh-note"); const z = document.querySelector("#readme-zh"); return n && !n.querySelector(".spin") && z && /[\\u4e00-\\u9fa5]/.test(z.innerText) && (n.innerText.indexOf("已完成") >= 0 || n.innerText.indexOf("已翻译") >= 0); })()`, 170000).catch(() => {});
+    await waitFor(`(() => { const el = document.querySelector("#readme-zh"); return el && !el.querySelector(".readme-loading") && el.innerText.trim().length > 20; })()`, 30000);
+    await waitFor(`(() => { const n = document.querySelector("#readme-zh-note"); return n && !n.querySelector(".spin") && n.innerText.length > 0; })()`, 10000).catch(() => {});
     await evaluate(`(() => { const m = document.querySelector(".modal"); if (m) m.scrollTop = 0; })()`);
-    await sleep(1500);
+    await sleep(1200);
     outFile = path.join(root, isMobile ? "preview-detail-mobile.png" : "preview-detail.png");
   } else if (mode === "ai" || mode === "ai-mobile") {
     await evaluate(`document.querySelector('.tabs .tab[data-nav="ai"]').click()`);

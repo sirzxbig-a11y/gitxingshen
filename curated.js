@@ -1,4 +1,4 @@
-// 内置中文精选（人工整理中文标题与简介；tools/build-curated.mjs 可重新生成）
+// 内置中文精选：中文标题、简介与中文导读均为人工整理，打开即中文，不依赖翻译接口
 window.GXS_CURATED = [
   {
     "id": 132750724,
@@ -27,7 +27,8 @@ window.GXS_CURATED = [
     "license": "",
     "homepage": "https://codecrafters.io",
     "titleZh": "从零重造轮子学编程",
-    "descZh": "跟着教程亲手重写数据库、编译器、操作系统等经典技术，边做边学编程。"
+    "descZh": "跟着教程亲手重写数据库、编译器、操作系统等经典技术，边做边学编程。",
+    "introZh": "把「亲手重造一遍」当作学编程的方法：这里收集了用不同语言从零实现数据库、编译器、操作系统、Web 服务器等经典组件的教程。适合想通过项目实战打牢基础的开发者，按目录挑一个感兴趣的主题跟着做即可。"
   },
   {
     "id": 21737465,
@@ -55,7 +56,8 @@ window.GXS_CURATED = [
     "license": "CC0-1.0",
     "homepage": "",
     "titleZh": "Awesome 精选资源清单",
-    "descZh": "汇总各类有趣主题的高质量资源列表，找学习资料和工具很方便。"
+    "descZh": "汇总各类有趣主题的高质量资源列表，找学习资料和工具很方便。",
+    "introZh": "一个包罗万象的「宝藏清单」：汇总各类主题的优质资源、工具和学习资料，每个方向都有社区维护的列表。适合不知道从哪入手时来逛一逛，顺着分类找到自己需要的工具或知识。"
   },
   {
     "id": 1209966933,
@@ -86,7 +88,8 @@ window.GXS_CURATED = [
     "license": "MIT",
     "homepage": "https://rea.tools",
     "titleZh": "逆向工程瑞士军刀",
-    "descZh": "从 App 行为到原生二进制都能逆向分析，帮你快速理解并改造软件。"
+    "descZh": "从 App 行为到原生二进制都能逆向分析，帮你快速理解并改造软件。",
+    "introZh": "一款面向逆向工程与软件分析的工具，覆盖从 App 行为分析到原生二进制逆向。适合安全研究、协议分析、漏洞排查等场景，用它快速理解程序内部发生了什么（请遵守法律法规）。"
   },
   {
     "id": 54346799,
@@ -117,7 +120,8 @@ window.GXS_CURATED = [
     "license": "MIT",
     "homepage": "https://APILayer.com/?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo",
     "titleZh": "免费 API 大全",
-    "descZh": "程序员常用的免费接口合集，按领域分类，做项目找数据接口很方便。"
+    "descZh": "程序员常用的免费接口合集，按领域分类，做项目找数据接口很方便。",
+    "introZh": "按领域分类整理的免费 API 清单，涵盖天气、新闻、金融、生活等众多方向。做个人项目、练手或找灵感的开发者可以在这里快速找到可用的数据接口和灵感。"
   },
   {
     "id": 28457823,
@@ -148,7 +152,8 @@ window.GXS_CURATED = [
     "license": "BSD-3-Clause",
     "homepage": "https://contribute.freecodecamp.org",
     "titleZh": "免费编程学习社区",
-    "descZh": "开源免费的编程课程和练习平台，覆盖数学、编程与计算机科学。"
+    "descZh": "开源免费的编程课程和练习平台，覆盖数学、编程与计算机科学。",
+    "introZh": "开源免费的编程学习社区：提供从数学、编程到计算机科学的系统化课程和动手练习，学完还能拿到认证。适合零基础或想系统补基础的成年人自学编程。"
   },
   {
     "id": 13491895,
@@ -176,7 +181,8 @@ window.GXS_CURATED = [
     "license": "CC-BY-4.0",
     "homepage": "https://ebookfoundation.github.io/free-programming-books/",
     "titleZh": "免费编程电子书合集",
-    "descZh": "收集全球免费可读的编程书籍与学习资料，按语言和主题分类。"
+    "descZh": "收集全球免费可读的编程书籍与学习资料，按语言和主题分类。",
+    "introZh": "一份免费编程书籍清单，按语言、主题分类整理了大量在线可读的开源电子书。适合想系统地学习某门语言或技术方向的读者，直接从目录挑书看。"
   },
   {
     "id": 1103012935,
@@ -206,7 +212,8 @@ window.GXS_CURATED = [
     "license": "MIT",
     "homepage": "https://openclaw.ai",
     "titleZh": "能直接干活的 AI 助手",
-    "descZh": "跨平台、跨系统的 AI 助手，真的能帮你完成各种操作。"
+    "descZh": "跨平台、跨系统的 AI 助手，真的能帮你完成各种操作。",
+    "introZh": "一个能真正替你做事的跨平台 AI 助手：支持各种操作系统和平台，能调用工具完成实际任务。适合希望把 AI 用到日常操作与自动化里的用户尝鲜。"
   },
   {
     "id": 83222441,
@@ -237,7 +244,8 @@ window.GXS_CURATED = [
     "license": "",
     "homepage": "",
     "titleZh": "系统设计入门指南",
-    "descZh": "学习如何设计大型系统的开源指南，包含面试准备和 Anki 记忆卡片。"
+    "descZh": "学习如何设计大型系统的开源指南，包含面试准备和 Anki 记忆卡片。",
+    "introZh": "学习如何设计大型系统的开源教程，涵盖可扩展性、缓存、消息队列、数据库分片等常见主题，还附带面试题和 Anki 卡片。适合准备系统设计面试或想提升架构能力的工程师。"
   },
   {
     "id": 85077558,
@@ -268,7 +276,8 @@ window.GXS_CURATED = [
     "license": "",
     "homepage": "https://roadmap.sh",
     "titleZh": "开发者成长路线图",
-    "descZh": "交互式学习路线图与指南，帮你规划从前端到后端的开发者成长路径。"
+    "descZh": "交互式学习路线图与指南，帮你规划从前端到后端的开发者成长路径。",
+    "introZh": "交互式的开发者成长路线图：从前端、后端到 DevOps，每个方向都列出了推荐的学习顺序和资料。适合新手规划学习路径，也适合老手查漏补缺。"
   },
   {
     "id": 60493101,
@@ -299,7 +308,8 @@ window.GXS_CURATED = [
     "license": "CC-BY-SA-4.0",
     "homepage": "",
     "titleZh": "编程面试自学计划",
-    "descZh": "一份完整的计算机科学自学路线图，帮助你为软件工程师面试做好准备。"
+    "descZh": "一份完整的计算机科学自学路线图，帮助你为软件工程师面试做好准备。",
+    "introZh": "一份完整的计算机科学自学计划，按阶段整理数据结构、算法、操作系统、网络等面试必备知识。适合想通过自学转行软件工程或准备技术面试的人，照着清单一步步学即可。"
   },
   {
     "id": 1148788086,
@@ -321,7 +331,8 @@ window.GXS_CURATED = [
     "license": "MIT",
     "homepage": "https://aihero.dev/skills",
     "titleZh": "实战工程师技能包",
-    "descZh": "资深工程师分享的 AI 编程技能与工作流，直接来自作者自己的技能目录。"
+    "descZh": "资深工程师分享的 AI 编程技能与工作流，直接来自作者自己的技能目录。",
+    "introZh": "一枚实战派工程师分享的 AI 编程技能与工作流合集，直接来自他的技能目录。适合正在使用 Claude Code 等编程代理的开发者参考和复用。"
   },
   {
     "id": 36633370,
@@ -352,7 +363,8 @@ window.GXS_CURATED = [
     "license": "",
     "homepage": "https://awesome-selfhosted.net/",
     "titleZh": "自托管软件清单",
-    "descZh": "汇总可部署在自己服务器上的免费网络服务与网页应用，自己掌控数据。"
+    "descZh": "汇总可部署在自己服务器上的免费网络服务与网页应用，自己掌控数据。",
+    "introZh": "收集可以部署在自己服务器上的免费软件与 Web 应用，覆盖网盘、笔记、媒体、监控、自动化等大量类别。适合想摆脱第三方云服务、自己掌控数据的自托管爱好者。"
   },
   {
     "id": 1073224795,
@@ -383,7 +395,8 @@ window.GXS_CURATED = [
     "license": "MIT",
     "homepage": "",
     "titleZh": "AI 代理技能框架",
-    "descZh": "一套面向 AI 编程代理的技能框架与开发方法，让代理更高效地协作写代码。"
+    "descZh": "一套面向 AI 编程代理的技能框架与开发方法，让代理更高效地协作写代码。",
+    "introZh": "一套让 AI 编程代理更高效工作的技能框架和软件开发方法论，包含可复用的技能、工作流与协作规范。适合重度使用 Claude Code 等代理的开发者参考。"
   },
   {
     "id": 21289110,
@@ -412,7 +425,8 @@ window.GXS_CURATED = [
     "license": "",
     "homepage": "https://awesome-python.com/",
     "titleZh": "Python 工具资源大全",
-    "descZh": "想用 Python 做某件事该选哪个库？这份清单按用途整理好了优质工具。"
+    "descZh": "想用 Python 做某件事该选哪个库？这份清单按用途整理好了优质工具。",
+    "introZh": "Python 工具与库的精选清单，按用途分类回答「我想做某件事，该用哪个 Python 库」。适合各阶段 Python 开发者淘工具和找轮子。"
   },
   {
     "id": 1136590548,
@@ -443,7 +457,8 @@ window.GXS_CURATED = [
     "license": "MIT",
     "homepage": "https://ecc.tools",
     "titleZh": "AI 代理性能优化套件",
-    "descZh": "为 Claude Code、Codex 等编程代理提供技能、记忆、安全和研究流程优化的工具集。"
+    "descZh": "为 Claude Code、Codex 等编程代理提供技能、记忆、安全和研究流程优化的工具集。",
+    "introZh": "面向 AI 编程代理的性能优化系统，提供技能、记忆、安全和研究优先开发等能力，支持 Claude Code、Codex、Opencode、Cursor 等工具。适合想让编程代理更稳定、更高效的开发者。"
   },
   {
     "id": 1333065091,
@@ -470,7 +485,8 @@ window.GXS_CURATED = [
     "license": "MIT",
     "homepage": "https://deepseek.com/harness",
     "titleZh": "DeepSeek 智能体框架",
-    "descZh": "DeepSeek 开源的智能体运行框架，一切皆插件，可灵活扩展能力。"
+    "descZh": "DeepSeek 开源的智能体运行框架，一切皆插件，可灵活扩展能力。",
+    "introZh": "DeepSeek 开源的智能体运行框架，核心理念是「一切皆插件」，模型、工具、渠道等都可以按需扩展。适合想搭建自己的 AI 工作流或集成多种模型服务的开发者。"
   },
   {
     "id": 1024554267,
@@ -501,7 +517,8 @@ window.GXS_CURATED = [
     "license": "",
     "homepage": "https://hermesagent.com",
     "titleZh": "会成长的 AI 代理",
-    "descZh": "能随着使用不断积累和改进的 AI 智能体，帮你处理研究与日常任务。"
+    "descZh": "能随着使用不断积累和改进的 AI 智能体，帮你处理研究与日常任务。",
+    "introZh": "一个强调「随你一起成长」的 AI 助手，能随着使用积累记忆和偏好，逐步变成更懂你的智能体。适合希望长期培养一个专属 AI 助手的用户。"
   },
   {
     "id": 787076358,
@@ -532,7 +549,8 @@ window.GXS_CURATED = [
     "license": "AGPL-3.0",
     "homepage": "https://firecrawl.dev",
     "titleZh": "给 AI 用的网页抓取工具",
-    "descZh": "把网站内容转换成 AI 易读的数据，让智能体能够联网搜索和抓取信息。"
+    "descZh": "把网站内容转换成 AI 易读的数据，让智能体能够联网搜索和抓取信息。",
+    "introZh": "面向 AI 智能体的网页抓取与搜索工具：把网站转换成干净的 Markdown 或结构化数据，方便 RAG 和大模型使用。适合开发 AI 搜索、知识库和自动化采集应用的开发者。"
   },
   {
     "id": 193215554,
@@ -563,7 +581,8 @@ window.GXS_CURATED = [
     "license": "",
     "homepage": "https://n8n.io",
     "titleZh": "可视化自动化工作流",
-    "descZh": "带原生 AI 能力的流程自动化平台，拖拽连接 400 多种服务，支持自托管。"
+    "descZh": "带原生 AI 能力的流程自动化平台，拖拽连接 400 多种服务，支持自托管。",
+    "introZh": "可视化的自动化工作流平台，拖拽节点就能把 400 多种服务串起来，也支持自定义代码，并内置 AI 能力。可以自己部署，适合想把重复工作自动化的个人和团队。"
   },
   {
     "id": 614765452,
@@ -594,7 +613,8 @@ window.GXS_CURATED = [
     "license": "",
     "homepage": "https://agpt.co",
     "titleZh": "AI 专家团队平台",
-    "descZh": "给你一支由 AI 专家组成的团队，覆盖研究、内容、销售和运营等任务。"
+    "descZh": "给你一支由 AI 专家组成的团队，覆盖研究、内容、销售和运营等任务。",
+    "introZh": "AutoGPT 让你拥有一支「AI 专家团队」，把研究、内容、销售、运营等任务交给智能体协作完成。可以直接用托管平台，也可以自托管并使用自己的模型。"
   },
   {
     "id": 574523116,
@@ -625,7 +645,8 @@ window.GXS_CURATED = [
     "license": "",
     "homepage": "https://prompts.chat",
     "titleZh": "ChatGPT 提示词社区",
-    "descZh": "分享和发现社区创作的 AI 提示词，完全开源，也可以自己部署。"
+    "descZh": "分享和发现社区创作的 AI 提示词，完全开源，也可以自己部署。",
+    "introZh": "一个开放共享的 AI 提示词社区，原名 Awesome ChatGPT Prompts，可以浏览、收藏、分享各种角色的提示词。完全开源，也可以自己搭建内部版本。"
   },
   {
     "id": 527591471,
@@ -656,7 +677,8 @@ window.GXS_CURATED = [
     "license": "AGPL-3.0",
     "homepage": "",
     "titleZh": "Stable Diffusion 网页界面",
-    "descZh": "Stable Diffusion 的网页操作界面，在浏览器里生成和编辑 AI 图片。"
+    "descZh": "Stable Diffusion 的网页操作界面，在浏览器里生成和编辑 AI 图片。",
+    "introZh": "Stable Diffusion 的网页操作界面，支持文生图、图生图、局部重绘、放大等常用功能，插件生态丰富。适合想在本地或自己的显卡上体验 AI 绘画的用户。"
   },
   {
     "id": 626805178,
@@ -687,7 +709,8 @@ window.GXS_CURATED = [
     "license": "Apache-2.0",
     "homepage": "https://dify.ai",
     "titleZh": "AI 应用开发平台",
-    "descZh": "在一个工作区里搭建智能体工作流、RAG 应用并接入各类模型和工具。"
+    "descZh": "在一个工作区里搭建智能体工作流、RAG 应用并接入各类模型和工具。",
+    "introZh": "开源的 AI 应用开发平台：在一个协作空间里可视化搭建智能体工作流、RAG 知识库应用，接入多种大模型和工具。适合想快速把 AI 点子上线成产品的团队和开发者。"
   },
   {
     "id": 701547123,
@@ -718,7 +741,8 @@ window.GXS_CURATED = [
     "license": "",
     "homepage": "https://openwebui.com",
     "titleZh": "本地大模型聊天界面",
-    "descZh": "好用的 AI 聊天界面，支持 Ollama、OpenAI 等模型，可自托管。"
+    "descZh": "好用的 AI 聊天界面，支持 Ollama、OpenAI 等模型，可自托管。",
+    "introZh": "界面友好、可自托管的 AI 聊天界面，支持 Ollama、OpenAI API 等后端，能管理模型、对话、知识库和权限。适合想在自己电脑或服务器上私密使用大模型的用户。"
   },
   {
     "id": 132464395,
@@ -749,7 +773,8 @@ window.GXS_CURATED = [
     "license": "Apache-2.0",
     "homepage": "https://javaguide.cn",
     "titleZh": "Java 后端面试指南",
-    "descZh": "从 Java 面试到后端与 AI 全栈开发，覆盖基础、数据库、分布式和高并发。"
+    "descZh": "从 Java 面试到后端与 AI 全栈开发，覆盖基础、数据库、分布式和高并发。",
+    "introZh": "一份从 Java 面试延伸到后端与 AI 全栈开发的中文面试与学习指南，覆盖 Java、Go、Python、计算机基础、数据库、分布式、高并发和系统设计。适合准备后端面试或系统查漏补缺的开发者。"
   },
   {
     "id": 1042367133,
@@ -779,7 +804,8 @@ window.GXS_CURATED = [
     "license": "MIT",
     "homepage": "https://github.github.com/spec-kit/",
     "titleZh": "规范驱动开发工具包",
-    "descZh": "帮你上手规范驱动开发（SDD）的工具包，让 AI 写代码更有章法。"
+    "descZh": "帮你上手规范驱动开发（SDD）的工具包，让 AI 写代码更有章法。",
+    "introZh": "GitHub 官方提供的规范驱动开发（SDD）入门工具包，帮助你把需求写成清晰的规范，再让 AI 按规范实现。适合想用 AI 高质量写代码、又不想被「放飞」的开发者。"
   },
   {
     "id": 589831718,
@@ -808,7 +834,8 @@ window.GXS_CURATED = [
     "license": "GPL-3.0",
     "homepage": "https://www.comfy.org/",
     "titleZh": "节点式 AI 绘图界面",
-    "descZh": "模块化的扩散模型图形界面与后端，用节点连线搭工作流，支持本地运行。"
+    "descZh": "模块化的扩散模型图形界面与后端，用节点连线搭工作流，支持本地运行。",
+    "introZh": "最强大、最模块化的扩散模型图形界面与后端：通过节点连线搭建 AI 绘图工作流，支持本地推理和丰富的扩展。适合想精细控制 AI 出图流程的进阶用户。"
   },
   {
     "id": 552661142,
@@ -839,7 +866,8 @@ window.GXS_CURATED = [
     "license": "MIT",
     "homepage": "https://docs.langchain.com/langchain/",
     "titleZh": "AI 智能体开发框架",
-    "descZh": "用于构建大模型应用和智能体的开发平台，连接模型、工具与数据。"
+    "descZh": "用于构建大模型应用和智能体的开发平台，连接模型、工具与数据。",
+    "introZh": "用于开发大模型应用和 AI 智能体的框架，提供模型、工具、记忆、检索等组件，方便把大模型接入你自己的数据与业务。适合 AI 应用开发者。"
   },
   {
     "id": 943398999,
@@ -870,7 +898,8 @@ window.GXS_CURATED = [
     "license": "GPL-3.0",
     "homepage": "",
     "titleZh": "AI 工具提示词合集",
-    "descZh": "收集 Augment Code、Cursor、Devin 等热门 AI 编程工具的完整系统提示词。"
+    "descZh": "收集 Augment Code、Cursor、Devin 等热门 AI 编程工具的完整系统提示词。",
+    "introZh": "收集了大量热门 AI 编程与办公工具（如 Cursor、Devin、Augment Code 等）的系统提示词和模型信息，适合好奇 AI 产品如何设计行为，或想学习提示词工程的用户。"
   },
   {
     "id": 1266797999,
@@ -901,7 +930,8 @@ window.GXS_CURATED = [
     "license": "MIT",
     "homepage": "https://ponytail.dev",
     "titleZh": "让 AI 懒一点写代码",
-    "descZh": "让 AI 代理像最懒的资深程序员一样思考：最好的代码就是不用写的代码。"
+    "descZh": "让 AI 代理像最懒的资深程序员一样思考：最好的代码就是不用写的代码。",
+    "introZh": "一个让 AI 编程代理「像最懒的资深程序员一样思考」的技能：鼓励先想清楚，能少写代码就少写，避免过度设计。适合想减少 AI 生成冗余代码的开发者。"
   },
   {
     "id": 1200597263,
@@ -932,7 +962,8 @@ window.GXS_CURATED = [
     "license": "Apache-2.0",
     "homepage": "graphify.com",
     "titleZh": "代码库知识图谱",
-    "descZh": "把代码、文档、SQL 和 PDF 变成可查询的知识图谱，方便 AI 理解你的项目。"
+    "descZh": "把代码、文档、SQL 和 PDF 变成可查询的知识图谱，方便 AI 理解你的项目。",
+    "introZh": "把整个代码库连同文档、SQL 结构、配置文件与 PDF 转换成可查询的知识图谱，方便 AI 编程代理理解和检索项目。适合大型代码库的维护者和 AI 辅助开发场景。"
   },
   {
     "id": 1211139949,
@@ -963,7 +994,8 @@ window.GXS_CURATED = [
     "license": "Apache-2.0",
     "homepage": "https://archify.si",
     "titleZh": "一键生成架构图",
-    "descZh": "把想法、计划或代码库变成交互式图表或单页说明，支持十种图表类型。"
+    "descZh": "把想法、计划或代码库变成交互式图表或单页说明，支持十种图表类型。",
+    "introZh": "把想法、计划或代码库转成交互式图表或单页说明，支持 10 种图表类型、架构诊断、故事视频和 PR 演示。适合需要快速画架构图和做技术方案展示的人。"
   },
   {
     "id": 771302083,
@@ -994,7 +1026,8 @@ window.GXS_CURATED = [
     "license": "MIT",
     "homepage": "https://openhands.dev",
     "titleZh": "AI 自主编程助手",
-    "descZh": "开源的 AI 驱动开发工具，让智能体帮你写代码、修 bug 和完成开发任务。"
+    "descZh": "开源的 AI 驱动开发工具，让智能体帮你写代码、修 bug 和完成开发任务。",
+    "introZh": "开源的 AI 驱动开发平台，让智能体帮你完成写代码、修复问题和执行开发任务。适合想体验「AI 软件工程师」的个人开发者和团队。"
   },
   {
     "id": 90796663,
@@ -1025,7 +1058,8 @@ window.GXS_CURATED = [
     "license": "Apache-2.0",
     "homepage": "https://pptr.dev",
     "titleZh": "浏览器自动化工具",
-    "descZh": "通过 JavaScript 控制 Chrome 和 Firefox，适合做网页抓取、测试和自动化。"
+    "descZh": "通过 JavaScript 控制 Chrome 和 Firefox，适合做网页抓取、测试和自动化。",
+    "introZh": "通过 JavaScript 控制 Chrome 和 Firefox 的浏览器自动化工具，常用于网页抓取、自动化测试、截图和 PDF 生成。适合前端、测试和爬虫开发者。"
   },
   {
     "id": 1139971460,
@@ -1056,7 +1090,8 @@ window.GXS_CURATED = [
     "license": "Apache-2.0",
     "homepage": "https://www.rtk-ai.app",
     "titleZh": "省 90% token 的命令行代理",
-    "descZh": "命令行代理工具，可把常用开发命令的大模型 token 消耗降低 60% 到 90%。"
+    "descZh": "命令行代理工具，可把常用开发命令的大模型 token 消耗降低 60% 到 90%。",
+    "introZh": "一个用 Rust 编写的命令行代理，能把常用开发命令的大模型 token 消耗降低 60% 到 90%，单文件二进制、零依赖。适合经常用 AI 编程助手、想节省 token 费用的开发者。"
   },
   {
     "id": 1078079172,
@@ -1087,7 +1122,8 @@ window.GXS_CURATED = [
     "license": "",
     "homepage": "",
     "titleZh": "Claude 技能资源合集",
-    "descZh": "精选 Claude Skills 与相关工具和教程，帮你定制自己的 Claude 工作流。"
+    "descZh": "精选 Claude Skills 与相关工具和教程，帮你定制自己的 Claude 工作流。",
+    "introZh": "精选 Claude Skills 及相关资源、工具和教程的合集，帮助你把 Claude 定制成更贴合自己工作流的助手。适合正在使用或开发 Claude 技能的用户。"
   },
   {
     "id": 203587744,
@@ -1118,7 +1154,8 @@ window.GXS_CURATED = [
     "license": "MIT",
     "homepage": "https://hoppscotch.io",
     "titleZh": "开源 API 调试工具",
-    "descZh": "开源接口开发平台，支持网页、桌面和命令行，可离线使用，是 Postman 的替代品。"
+    "descZh": "开源接口开发平台，支持网页、桌面和命令行，可离线使用，是 Postman 的替代品。",
+    "introZh": "开源的 API 开发与调试平台，可离线使用，支持网页、桌面、命令行，可以当作 Postman 的开源替代品。适合前后端开发者测试和分享接口。"
   },
   {
     "id": 753490180,
@@ -1149,7 +1186,8 @@ window.GXS_CURATED = [
     "license": "",
     "homepage": "https://daytona.io",
     "titleZh": "运行 AI 代码的沙箱",
-    "descZh": "安全、弹性的基础设施，用来隔离运行和测试 AI 生成的代码。"
+    "descZh": "安全、弹性的基础设施，用来隔离运行和测试 AI 生成的代码。",
+    "introZh": "为运行 AI 生成代码而设计的安全、弹性基础设施，可以快速创建隔离的沙箱环境，让智能体安全地写代码并执行。适合在做 AI 编程代理或代码执行平台的团队。"
   },
   {
     "id": 1238120057,
@@ -1178,7 +1216,8 @@ window.GXS_CURATED = [
     "license": "MIT",
     "homepage": "",
     "titleZh": "不绕弯子的 AI 输出技能",
-    "descZh": "让编程代理不要藏着答案，用更简洁、更直接的方式输出结果。"
+    "descZh": "让编程代理不要藏着答案，用更简洁、更直接的方式输出结果。",
+    "introZh": "一个让编程 AI 代理不要「把答案埋在废话里」的技能，鼓励更直接、简洁、不绕弯子的输出，适合觉得 AI 回答太长的人。"
   },
   {
     "id": 71948498,
@@ -1208,7 +1247,8 @@ window.GXS_CURATED = [
     "license": "",
     "homepage": "https://localstack.cloud",
     "titleZh": "本地 AWS 云环境",
-    "descZh": "在本机跑起完整的 AWS 云服务栈，离线开发和测试云应用与无服务器程序。"
+    "descZh": "在本机跑起完整的 AWS 云服务栈，离线开发和测试云应用与无服务器程序。",
+    "introZh": "在本机模拟完整 AWS 云服务的工具，让你离线开发和测试云应用、无服务器函数与基础设施，不需要真实的云账号。适合在本地开发和 CI 里调试 AWS 相关代码的团队。"
   },
   {
     "id": 291137,
@@ -1239,7 +1279,8 @@ window.GXS_CURATED = [
     "license": "MIT",
     "homepage": "https://ohmyz.sh",
     "titleZh": "zsh 配置管理框架",
-    "descZh": "社区驱动的 zsh 配置框架，内置数百个插件和漂亮主题，让终端更好用。"
+    "descZh": "社区驱动的 zsh 配置框架，内置数百个插件和漂亮主题，让终端更好用。",
+    "introZh": "社区驱动的 zsh 配置框架，内置数百个插件和几十款主题，一条命令就能让终端更好用、更顺手。适合想美化并增强终端体验的开发者。"
   },
   {
     "id": 231283452,
@@ -1269,7 +1310,8 @@ window.GXS_CURATED = [
     "license": "MIT",
     "homepage": "https://excalidraw.com",
     "titleZh": "手绘风在线白板",
-    "descZh": "免费开源的虚拟白板，随手画出像手绘一样的流程图、架构图和草图。"
+    "descZh": "免费开源的虚拟白板，随手画出像手绘一样的流程图、架构图和草图。",
+    "introZh": "免费开源的在线虚拟白板，可以像手绘一样画出流程图、架构图、草图和思维导图，支持协作。适合画图讲解、头脑风暴和日常记录。"
   },
   {
     "id": 164140756,
@@ -1300,7 +1342,8 @@ window.GXS_CURATED = [
     "license": "MIT",
     "homepage": "https://files.community",
     "titleZh": "现代 Windows 文件管理器",
-    "descZh": "界面现代的 Windows 文件管理器，帮你更高效地整理文件、标签和文件夹。"
+    "descZh": "界面现代的 Windows 文件管理器，帮你更高效地整理文件、标签和文件夹。",
+    "introZh": "面向 Windows 11 的现代文件管理器，采用类似浏览器的多标签界面，支持标签页、侧边栏、云盘集成和多种视图，让整理文件更轻松。适合 Windows 用户的资源管理器替代品。"
   },
   {
     "id": 663900193,
@@ -1331,6 +1374,7 @@ window.GXS_CURATED = [
     "license": "MIT",
     "homepage": "https://yazi-rs.github.io",
     "titleZh": "极速终端文件管理器",
-    "descZh": "用 Rust 编写、基于异步 IO 的终端文件管理器，速度飞快，支持预览。"
+    "descZh": "用 Rust 编写、基于异步 IO 的终端文件管理器，速度飞快，支持预览。",
+    "introZh": "用 Rust 编写的极速终端文件管理器，基于异步 IO，支持目录预览、批量重命名和丰富的插件。适合喜欢在终端里高效管理文件的开发者。"
   }
 ];
