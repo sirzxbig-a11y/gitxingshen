@@ -29,12 +29,13 @@
   const CATEGORIES = [
     { label: "中文精选", key: "curated" },
     { label: "推荐", key: "recommend" },
-    { label: "AI", key: "ai" },
+    { label: "人工智能", key: "ai" },
     { label: "效率", key: "efficiency" },
     { label: "开发工具", key: "devtools" },
     { label: "网页", key: "web" },
     { label: "移动端", key: "mobile" },
     { label: "学习", key: "learning" },
+    { label: "集合类", key: "collections" },
     { label: "设计", key: "design" },
     { label: "游戏", key: "game" },
     { label: "数据", key: "data" },
@@ -111,6 +112,20 @@
       "topic:education stars:>100",
       "topic:books stars:>150",
       "topic:course stars:>80"
+    ],
+    collections: [
+      "topic:awesome stars:>500",
+      "topic:awesome-list stars:>300",
+      "topic:curated-list stars:>100",
+      "topic:collection stars:>150",
+      "topic:resources stars:>300",
+      "topic:roadmap stars:>100",
+      "topic:cheatsheet stars:>200",
+      "awesome in:name stars:>1000",
+      "collection in:name stars:>300",
+      "curated in:name stars:>200",
+      "topic:books stars:>200",
+      "topic:lists stars:>200"
     ],
     design: [
       "topic:design stars:>80",
