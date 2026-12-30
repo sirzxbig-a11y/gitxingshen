@@ -89,7 +89,7 @@ try {
   await waitFor(`document.querySelectorAll(".card").length > 0 && !document.querySelector(".sk-card")`, 45000);
   if (mode === "desktop" || mode === "mobile") {
     // 等简介自动翻成中文（没有密钥时走免费翻译，可能要十几秒）
-    await waitFor(`(() => { const d = [...document.querySelectorAll(".card-desc")]; return d.length >= 8 && !document.querySelector(".zh-progress") && d.filter((e) => /[\\u4e00-\\u9fa5]/.test(e.innerText)).length >= Math.min(d.length, 8); })()`, 100000).catch(() => {});
+    await waitFor(`(() => { const d = [...document.querySelectorAll(".card-title")]; return d.length >= 8 && !document.querySelector(".zh-progress") && d.filter((e) => /[\\u4e00-\\u9fa5]/.test(e.innerText)).length >= Math.min(d.length, 8); })()`, 120000).catch(() => {});
     await sleep(800);
   }
 
@@ -108,9 +108,10 @@ try {
     })()`);
     await waitFor(`document.querySelectorAll(".card").length > 0 && !document.querySelector(".sk-card")`, 30000);
     await waitFor(`!!document.querySelector(".card")`, 5000);
+    await waitFor(`(() => { const el = document.querySelector(".card .card-title"); return el && /[\\u4e00-\\u9fa5]/.test(el.innerText); })()`, 90000).catch(() => {});
     await evaluate(`document.querySelector(".card").click()`);
-    await waitFor(`(() => { const el = document.querySelector("#readme"); return el && !el.querySelector(".readme-loading") && el.innerText.trim().length > 0; })()`, 45000);
-    await waitFor(`(() => { const el = document.querySelector(".modal .modal-desc"); return el && /[\\u4e00-\\u9fa5]/.test(el.innerText); })()`, 60000).catch(() => {});
+    await waitFor(`(() => { const el = document.querySelector("#readme-zh"); return el && !el.querySelector(".readme-loading"); })()`, 60000);
+    await waitFor(`(() => { const n = document.querySelector("#readme-zh-note"); const z = document.querySelector("#readme-zh"); return n && !n.querySelector(".spin") && z && /[\\u4e00-\\u9fa5]/.test(z.innerText) && (n.innerText.indexOf("已完成") >= 0 || n.innerText.indexOf("已翻译") >= 0); })()`, 170000).catch(() => {});
     await evaluate(`(() => { const m = document.querySelector(".modal"); if (m) m.scrollTop = 0; })()`);
     await sleep(1500);
     outFile = path.join(root, isMobile ? "preview-detail-mobile.png" : "preview-detail.png");

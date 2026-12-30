@@ -47,6 +47,11 @@ const server = http.createServer(async (req, res) => {
 
   await new Promise((r) => setTimeout(r, 450));
 
+  if (system.indexOf("技术文档翻译") >= 0) {
+    console.log("[mock-ai] 翻译项目说明");
+    return reply(res, "# 项目说明（Mock 中文翻译）\n\n这是该项目的说明文档，下面用中文示例展示翻译效果。真实使用时，会由你配置的 AI 或免费模型逐段翻译整篇项目说明。\n\n- 功能：把英文说明翻译成中文\n- 保留原有的标题、列表、链接和代码块\n- 结果会缓存在本机，下次打开不用重新翻译");
+  }
+
   if (system.indexOf("英译中翻译") >= 0) {
     console.log("[mock-ai] 翻译项目简介");
     let items = [];

@@ -14,6 +14,7 @@
     token: "gxs.token",
     cache: "gxs.cache.",
     readme: "gxs.readme.",
+    readmeZh: "gxs.readmeZh.",
     aiCfg: "gxs.aiCfg",
     aiLast: "gxs.aiLast",
     aiExplain: "gxs.aiExplain.",
@@ -374,12 +375,12 @@
   }
 
   async function translateWithAI(batch) {
-    const payload = batch.map((r) => ({ id: r.id, text: (r.description || "").slice(0, 400) }));
+    const payload = batch.map((r) => ({ id: r.id, text: (r.description || "").slice(0, 360) }));
     const sys = "你是专业的英译中翻译。把每条 GitHub 项目简介翻译成自然、简洁的简体中文。只输出一个 JSON 对象，键是 id（字符串），值是中文译文；不要输出解释、代码块或其他文字。保留产品名、人名、技术名词原文，不要添加原文没有的信息。";
     const out = await callAI([
       { role: "system", content: sys },
       { role: "user", content: JSON.stringify(payload) }
-    ], { maxTokens: 2200, temperature: 0.2 });
+    ], { maxTokens: 3400, temperature: 0.2 });
     const parsed = parseJsonLoose(out);
     const map = parsed && typeof parsed === "object" ? parsed : {};
     let count = 0;
@@ -391,9 +392,9 @@
   }
 
   async function translateWithPollinations(batch) {
-    const payload = batch.map((r) => ({ id: r.id, text: (r.description || "").slice(0, 320) }));
+    const payload = batch.map((r) => ({ id: r.id, text: (r.description || "").slice(0, 280) }));
     const prompt = "你是翻译。把以下 JSON 里每条 GitHub 项目简介翻译成简洁自然的简体中文。只输出一个 JSON 对象（键是 id 字符串，值是中文译文），不要输出解释、Markdown 或代码块。保留产品名、人名、技术名词原文，不要添加原文没有的信息。\n" + JSON.stringify(payload);
-    const out = await pollinationsChat([{ role: "user", content: prompt }], 2000);
+    const out = await pollinationsChat([{ role: "user", content: prompt }], 4096);
     const parsed = parseJsonLoose(out);
     const map = parsed && typeof parsed === "object" ? parsed : {};
     let count = 0;
@@ -470,7 +471,7 @@
       while (zhQueue.length) {
         const batch = [];
         const seen = new Set();
-        while (zhQueue.length && batch.length < 20) {
+        while (zhQueue.length && batch.length < 30) {
           const r = zhQueue.shift();
           if (!r) continue;
           if (seen.has(r.id)) { zhPending.delete(r.id); continue; }
@@ -724,34 +725,31 @@
   }
 
   // ============================================================
-  // 卡片 / 封面
+  // 卡片：文字优先（不再用渐变大图做封面，直接把中文简介当标题）
   // ============================================================
   function cardHTML(repo, opts) {
     opts = opts || {};
     const liked = !!state.likes[repo.id];
     const saved = !!state.favorites[repo.id];
-    const ratio = coverRatio(repo);
     const topics = (repo.topics || []).slice(0, 4);
     const zhDesc = getZh(repo);
     const translated = !!(opts.descZh || zhDesc);
-    const descText = opts.descZh || zhDesc || repo.description;
-    const titleText = opts.nameZh || repo.name;
+    const descText = opts.descZh || zhDesc || repo.description || "";
+    const titleText = descText || "这个项目还没有写简介";
     const tags = Array.isArray(opts.tagsZh) && opts.tagsZh.length
       ? opts.tagsZh.slice(0, 4).map((t) => '<span class="tag">#' + esc(t) + "</span>").join("")
       : topics.map((t) => '<button class="tag" data-action="topic" data-topic="' + esc(t) + '">#' + esc(t) + "</button>").join("");
     const langPill = repo.language
-      ? '<span class="pill lang"><span class="dot" style="background:' + langColor(repo.language) + '"></span>' + esc(repo.language) + "</span>"
+      ? '<span class="pill lang-pill"><span class="dot" style="background:' + langColor(repo.language) + '"></span>' + esc(repo.language) + "</span>"
       : "";
-    return '<article class="card" tabindex="0" role="button" aria-label="' + esc(repo.full_name) + '" data-card="' + repo.id + '">' +
-      '<div class="cover" style="background:' + paletteFor(repo) + ";aspect-ratio:" + ratio + '">' +
-        '<div class="cover-pills"><span class="pill">★ ' + fmtNum(repo.stargazers_count) + "</span>" + langPill + "</div>" +
-        '<div class="cover-main">' +
-          '<div class="cover-owner">' + esc(repo.owner.login) + " /</div>" +
-          '<div class="cover-name">' + esc(titleText) + "</div>" +
-        "</div>" +
-      "</div>" +
+    return '<article class="card text-card" tabindex="0" role="button" aria-label="' + esc(repo.full_name) + '" data-card="' + repo.id + '">' +
       '<div class="card-body">' +
-        '<p class="card-desc' + (descText ? "" : " empty") + '"' + (translated && repo.description ? ' title="' + esc(repo.description) + '"' : "") + ">" + (descText ? esc(descText) : "这个项目还没有写简介") + "</p>" +
+        '<div class="card-topline">' +
+          '<span class="card-repo">' + esc(repo.owner.login) + " / " + esc(repo.name) + "</span>" +
+          '<span class="card-badges"><span class="pill star-pill">★ ' + fmtNum(repo.stargazers_count) + "</span>" + langPill + "</span>" +
+        "</div>" +
+        (opts.nameZh ? '<div class="card-zh-name">✨ ' + esc(opts.nameZh) + "</div>" : "") +
+        '<h3 class="card-title' + (descText ? "" : " empty") + '"' + (translated && repo.description ? ' title="' + esc(repo.description) + '"' : "") + ">" + esc(titleText) + "</h3>" +
         (opts.reason ? '<div class="ai-reason"><b>✨ AI 推荐</b><span>' + esc(opts.reason) + "</span></div>" : "") +
         (tags ? '<div class="card-tags">' + tags + "</div>" : "") +
         '<div class="card-foot">' +
@@ -961,7 +959,7 @@
           '<input class="me-input" type="password" name="key" placeholder="' + (aiCfg.key ? "粘贴新的密钥可更换（留空则不变）" : "粘贴 DeepSeek API 密钥（sk-…）") + '" autocomplete="off" spellcheck="false">' +
           '<button class="btn btn-primary btn-sm" type="submit">保存</button>' +
         "</div>" +
-        '<label class="check-row"><input type="checkbox" name="translate"' + (aiCfg.translate !== false ? " checked" : "") + "> 自动把英文简介翻译成中文</label>" +
+        '<label class="check-row"><input type="checkbox" name="translate"' + (aiCfg.translate !== false ? " checked" : "") + "> 自动把英文简介和项目说明翻译成中文</label>" +
         '<label class="check-row"><input type="checkbox" name="autoExplain"' + (aiCfg.autoExplain !== false ? " checked" : "") + "> 打开项目时自动生成中文解读（填了密钥才自动）</label>" +
         '<details class="ai-advanced"' + (advancedOpen ? " open" : "") + ">" +
           "<summary>高级设置（模型 / 接口地址 / 免费翻译邮箱）</summary>" +
@@ -1072,15 +1070,9 @@
     return '<div class="modal-backdrop">' +
       '<div class="modal" role="dialog" aria-modal="true" aria-label="' + esc(repo.full_name) + '">' +
         '<button class="modal-close" data-action="close-detail" aria-label="关闭">' + ICONS.close + "</button>" +
-        '<div class="modal-cover cover" style="background:' + paletteFor(repo) + '">' +
-          '<div class="cover-pills"><span class="pill">★ ' + fmtNum(repo.stargazers_count) + " 星标</span>" +
-            (repo.language ? '<span class="pill lang"><span class="dot" style="background:' + langColor(repo.language) + '"></span>' + esc(repo.language) + "</span>" : "") +
-          "</div>" +
-          '<div class="cover-main"><div class="cover-owner">' + esc(repo.owner.login) + " /</div>" +
-            '<h1 class="cover-name">' + esc(repo.name) + "</h1></div>" +
-        "</div>" +
         '<div class="modal-body">' +
-          '<p class="modal-desc' + (descShown ? "" : " empty") + '">' + (descShown ? esc(descShown) : "这个项目还没有写简介。") + "</p>" +
+          '<div class="detail-owner">' + esc(repo.owner.login) + " / " + esc(repo.name) + "</div>" +
+          '<h1 class="detail-title' + (descShown ? "" : " empty") + '"' + (zhDesc && repo.description ? ' title="' + esc(repo.description) + '"' : "") + ">" + (descShown ? esc(descShown) : "这个项目还没有写简介。") + "</h1>" +
           (zhDesc && repo.description ? '<details class="orig-desc"><summary>查看英文原文</summary><p>' + esc(repo.description) + "</p></details>" : "") +
           (tags ? '<div class="card-tags">' + tags + "</div>" : "") +
           '<div class="detail-meta">' + meta.join("") + "</div>" +
@@ -1092,8 +1084,12 @@
             '<button class="btn btn-ghost" data-action="copy-link" data-url="' + esc(repo.html_url) + '">复制链接</button>' +
           "</div>" +
           '<div class="ai-explain" id="ai-explain"></div>' +
-          '<div class="readme-head"><h3>项目说明（原文）</h3><span>看不懂？点上方「中文解读」</span></div>' +
-          '<div class="readme" id="readme"></div>' +
+          '<div class="readme-head"><h3>项目说明</h3>' +
+            '<div class="readme-tabs"><button class="seg-btn active" data-action="readme-lang" data-lang="zh">中文</button><button class="seg-btn" data-action="readme-lang" data-lang="en">英文原文</button></div>' +
+          "</div>" +
+          '<div class="readme-note" id="readme-zh-note"></div>' +
+          '<div class="readme" id="readme-zh"></div>' +
+          '<div class="readme readme-hidden" id="readme-en"></div>' +
         "</div>" +
       "</div>" +
     "</div>";
@@ -1124,6 +1120,7 @@
 
   function openDetail(repo) {
     state.searchOpen = false;
+    detailReadme = null;
     state.detail = repo;
     const hist = state.history.filter((h) => h.id !== repo.id);
     hist.unshift({ id: repo.id, ts: Date.now(), repo });
@@ -1150,6 +1147,7 @@
   }
 
   function closeDetail() {
+    detailReadme = null;
     state.detail = null;
     const root = $("#overlay-root");
     root.innerHTML = state.searchOpen ? searchOverlayHTML() : "";
@@ -1161,7 +1159,7 @@
     if (!state.detail || state.detail.id !== repo.id) return;
     const zh = getZh(repo);
     if (!zh) return;
-    const el = document.querySelector(".modal .modal-desc");
+    const el = document.querySelector(".modal .detail-title");
     if (!el) return;
     el.textContent = zh;
     el.classList.remove("empty");
@@ -1257,52 +1255,358 @@
     return html;
   }
 
+  // ============================================================
+  // 项目说明全文翻译（把说明切成段落，逐段翻成中文，支持缓存与续翻）
+  // ============================================================
+  const README_CHUNK = 2600;
+  const README_MAX_CHARS = 15000;
+  const README_ZH_TTL = 30 * 24 * 60 * 60 * 1000;
+  const README_TRANSLATE_SYS = [
+    "你是专业的技术文档翻译。把用户给出的 GitHub 项目说明片段（Markdown 格式）翻译成自然、准确的简体中文。",
+    "要求：",
+    "- 只输出翻译后的 Markdown 正文，不要添加解释、开场白，也不要用整段代码块包裹。",
+    "- 保留原有的 Markdown 结构（标题、列表、表格、链接、图片、行内代码等）。",
+    "- 链接 URL、图片 URL、代码、命令、变量名、产品名、作者名保持原文，不要翻译。",
+    "- 把说明性文字完整、忠实地翻译成中文，不要概括、删减，也不要添加原文没有的信息。",
+    "- 文中形如 ⟦CODE_0⟧ 的占位标记代表一段代码，必须原样保留，不要翻译、改写、删除或移动它们。",
+    "- 如果原文已经是中文，原样输出。"
+  ].join("\n");
+  let detailReadme = null;
+
+  function readmeChunkKey(repo, text) {
+    return LS.readmeZh + repo.id + "." + hashCode(text);
+  }
+
+  function splitReadmeMarkdown(md) {
+    const lines = String(md || "").split("\n");
+    const items = [];
+    let buf = [];
+    let inFence = false;
+    let fenceChar = "";
+    const flushText = () => {
+      const t = buf.join("\n");
+      if (t.trim()) items.push({ kind: "text", text: t });
+      buf = [];
+    };
+    for (const line of lines) {
+      const m = line.match(/^\s*(`{3,}|~{3,})/);
+      if (m) {
+        if (!inFence) {
+          flushText();
+          buf.push(line);
+          inFence = true;
+          fenceChar = m[1][0];
+        } else {
+          buf.push(line);
+          if (m[1][0] === fenceChar) {
+            items.push({ kind: "code", text: buf.join("\n") });
+            buf = [];
+            inFence = false;
+          }
+        }
+      } else {
+        buf.push(line);
+      }
+    }
+    if (buf.length) {
+      const rest = buf.join("\n");
+      if (rest.trim()) items.push({ kind: inFence ? "code" : "text", text: rest });
+    }
+    return items;
+  }
+
+  function chunkProseText(text, maxLen) {
+    const paras = String(text).split(/\n{2,}/);
+    const chunks = [];
+    let cur = "";
+    const pushCur = () => {
+      if (cur.trim()) chunks.push(cur.trim());
+      cur = "";
+    };
+    paras.forEach((p) => {
+      if (!p.trim()) return;
+      if (p.length > maxLen) {
+        pushCur();
+        let piece = "";
+        p.split("\n").forEach((line) => {
+          if (line.length > maxLen) {
+            if (piece.trim()) { chunks.push(piece.trim()); piece = ""; }
+            for (let i = 0; i < line.length; i += maxLen) {
+              const seg = line.slice(i, i + maxLen).trim();
+              if (seg) chunks.push(seg);
+            }
+          } else if (piece && (piece + "\n" + line).length > maxLen) {
+            chunks.push(piece.trim());
+            piece = line;
+          } else {
+            piece = piece ? piece + "\n" + line : line;
+          }
+        });
+        if (piece.trim()) chunks.push(piece.trim());
+      } else if (cur && (cur + "\n\n" + p).length > maxLen) {
+        pushCur();
+        cur = p;
+      } else {
+        cur = cur ? cur + "\n\n" + p : p;
+      }
+    });
+    pushCur();
+    return chunks;
+  }
+
+  function proseNeedsTranslation(text) {
+    const cleaned = String(text)
+      .replace(/```[\s\S]*?```/g, " ")
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, " $1 ")
+      .replace(/https?:\/\/\S+/g, " ")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/[`*_#>\-|!:.,;()[\]{}]/g, " ");
+    if ((cleaned.match(/[\u4e00-\u9fa5]/g) || []).length >= 12) return false;
+    return (cleaned.match(/[A-Za-z]{3,}/g) || []).length >= 3;
+  }
+
+  function restoreReadmeCodes(rawChunk, translated, codeBlocks) {
+    const tokens = [];
+    String(rawChunk).replace(/⟦CODE_(\d+)⟧/g, (m, n) => { tokens.push(n); return m; });
+    let out = String(translated || "");
+    const used = new Set();
+    out = out.replace(/⟦CODE_(\d+)⟧/g, (m, n) => {
+      if (codeBlocks[Number(n)] != null) { used.add(n); return codeBlocks[Number(n)]; }
+      return m;
+    });
+    tokens.forEach((n) => {
+      if (!used.has(n)) out += "\n\n" + (codeBlocks[Number(n)] || "");
+    });
+    return out;
+  }
+
+  function buildReadmeState(repo, md) {
+    const items = splitReadmeMarkdown(md);
+    const codeBlocks = [];
+    const pieces = [];
+    items.forEach((item) => {
+      if (item.kind === "code") {
+        pieces.push("⟦CODE_" + codeBlocks.length + "⟧");
+        codeBlocks.push(item.text);
+      } else {
+        pieces.push(item.text);
+      }
+    });
+    const combined = pieces.join("\n\n");
+    const chunks = [];
+    let proseTotal = 0;
+    let omitted = false;
+    const parts = chunkProseText(combined, README_CHUNK);
+    for (const raw of parts) {
+      if (proseTotal + raw.length > README_MAX_CHARS) { omitted = true; break; }
+      const checkText = raw.replace(/⟦CODE_\d+⟧/g, " ");
+      const need = proseNeedsTranslation(checkText);
+      const chunk = { type: "text", raw, noTranslate: !need, zh: "" };
+      if (!need) chunk.zh = restoreReadmeCodes(raw, raw, codeBlocks);
+      else chunk.zh = cacheGet(readmeChunkKey(repo, raw), README_ZH_TTL) || "";
+      chunks.push(chunk);
+      proseTotal += raw.length;
+    }
+    if (omitted) {
+      chunks.push({ type: "notice", text: "", noTranslate: true, zh: "> 📄 这篇项目说明较长，中文翻译只覆盖了前面约 1.5 万字。剩余内容可以切到「英文原文」查看，或去 GitHub 看完整版。" });
+    }
+    return { repoId: repo.id, repo, md, chunks, codeBlocks, running: false, error: null, waitText: "", omitted };
+  }
+
+  function cleanTranslatedReadme(text) {
+    let s = String(text || "").trim();
+    if (/^```[a-zA-Z]*\s*\n/.test(s) && /\n```\s*$/.test(s)) {
+      s = s.replace(/^```[a-zA-Z]*\s*\n/, "").replace(/\n```\s*$/, "").trim();
+    }
+    return s;
+  }
+
+  function buildZhReadmeMd(st) {
+    return st.chunks.map((c) => {
+      if (c.type === "notice") return c.zh;
+      if (c.zh) return c.zh;
+      return "> ⏳ 这一段还在翻译中。可以点上方「继续翻译」，或切换到「英文原文」先看。";
+    }).join("\n\n");
+  }
+
+  function renderReadmeInto(el, md, repo) {
+    el.innerHTML = renderMarkdown(md);
+    const baseRaw = "https://raw.githubusercontent.com/" + repo.owner.login + "/" + repo.name + "/HEAD/";
+    const baseBlob = "https://github.com/" + repo.owner.login + "/" + repo.name + "/blob/HEAD/";
+    $$("img", el).forEach((img) => {
+      let src = img.getAttribute("src") || "";
+      if (src && !/^(https?:)?\/\//i.test(src) && !/^data:image\//i.test(src)) {
+        try { src = new URL(src.replace(/^\.?\//, ""), baseRaw).href; img.setAttribute("src", src); } catch (e) { /* ignore */ }
+      }
+      img.setAttribute("loading", "lazy");
+      img.setAttribute("referrerpolicy", "no-referrer");
+      img.onerror = function () { this.style.display = "none"; };
+    });
+    $$("a", el).forEach((a) => {
+      const href = a.getAttribute("href") || "";
+      if (!href) return;
+      if (href.charAt(0) === "#") { a.removeAttribute("href"); return; }
+      if (!/^https?:\/\//i.test(href) && !/^mailto:/i.test(href)) {
+        try { a.setAttribute("href", new URL(href.replace(/^\.?\//, ""), baseBlob).href); } catch (e) { /* ignore */ }
+      }
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener noreferrer nofollow");
+    });
+    if (md.length >= 120000) {
+      const more = document.createElement("div");
+      more.className = "readme-more";
+      more.innerHTML = '项目说明较长，这里只展示了前一部分。<a href="' + esc(repo.html_url) + '" target="_blank" rel="noopener">去 GitHub 看完整内容 ↗</a>';
+      el.appendChild(more);
+    }
+  }
+
+  function refreshReadmeNote(st) {
+    const note = $("#readme-zh-note");
+    if (!note) return;
+    const total = st.chunks.filter((c) => !c.noTranslate).length;
+    const done = st.chunks.filter((c) => !c.noTranslate && c.zh).length;
+    if (total === 0) {
+      note.innerHTML = '<span class="readme-status">这段项目说明主要是代码 / 已经是中文，不需要翻译。</span>';
+      return;
+    }
+    if (st.running) {
+      note.innerHTML = '<span class="readme-status"><span class="spin"></span> 正在翻译项目说明（' + done + " / " + total + " 段）…" + (st.waitText ? " " + esc(st.waitText) : "") + "</span>";
+      return;
+    }
+    let html = "";
+    if (st.error) html += '<span class="readme-status err">' + esc(st.error.message || "翻译失败，请稍后再试") + "</span>";
+    if (done < total) {
+      if (!st.error) html += '<span class="readme-status">中文翻译：已完成 ' + done + " / " + total + " 段</span>";
+      html += '<button class="btn btn-primary btn-sm" data-action="readme-more">' + (state.aiCfg.key ? "继续翻译下一段" : "继续翻译（免费）") + "</button>";
+      html += '<span class="readme-status">也可以切到「英文原文」先看</span>';
+    } else {
+      html += '<span class="readme-status ok">✓ 项目说明已翻译成中文 · 共 ' + total + " 段" + (st.omitted ? "（原文较长，仅翻译前 1.5 万字）" : "") + "</span>";
+    }
+    note.innerHTML = html;
+  }
+
+  function refreshReadmeZh() {
+    const st = detailReadme;
+    const zhEl = $("#readme-zh");
+    if (!st || !zhEl) return;
+    renderReadmeInto(zhEl, buildZhReadmeMd(st), st.repo);
+    refreshReadmeNote(st);
+  }
+
+  function setReadmeLang(lang) {
+    const zhEl = $("#readme-zh");
+    const enEl = $("#readme-en");
+    const noteEl = $("#readme-zh-note");
+    if (!zhEl || !enEl) return;
+    zhEl.classList.toggle("readme-hidden", lang !== "zh");
+    enEl.classList.toggle("readme-hidden", lang !== "en");
+    if (noteEl) noteEl.classList.toggle("readme-hidden", lang !== "zh");
+    $$(".modal .seg-btn[data-lang]").forEach((b) => b.classList.toggle("active", b.getAttribute("data-lang") === lang));
+    const head = $(".modal .readme-head h3");
+    if (head) head.textContent = lang === "en" ? "项目说明（英文原文）" : "项目说明";
+  }
+
+  async function translateReadmeChunkAI(text) {
+    const out = await callAI([
+      { role: "system", content: README_TRANSLATE_SYS },
+      { role: "user", content: text }
+    ], { maxTokens: 3600, temperature: 0.2 });
+    return cleanTranslatedReadme(out);
+  }
+
+  async function translateReadmeChunkFree(repo, text, allowWait, st) {
+    const messages = [
+      { role: "system", content: README_TRANSLATE_SYS },
+      { role: "user", content: text }
+    ];
+    const call = async () => cleanTranslatedReadme(await pollinationsChat(messages, 3600));
+    try {
+      return await call();
+    } catch (err) {
+      if (allowWait && err && err.freeCooldown) {
+        let waitMs = 0;
+        try { waitMs = Math.max(0, Number(localStorage.getItem(LS.zhCooldown) || 0) - Date.now()) + 800; } catch (e) { waitMs = 0; }
+        if (waitMs > 0 && waitMs <= 60000) {
+          st.waitText = "免费服务冷却中，约 " + Math.ceil(waitMs / 1000) + " 秒后自动继续…";
+          if (detailReadme === st) refreshReadmeNote(st);
+          await new Promise((r) => setTimeout(r, waitMs));
+          st.waitText = "";
+          if (detailReadme !== st || !state.detail || state.detail.id !== repo.id) return "";
+          return await call();
+        }
+      }
+      throw err;
+    }
+  }
+
+  async function translateReadmeChunks(maxChunks, allowWait) {
+    const st = detailReadme;
+    if (!st || st.running) return;
+    st.running = true;
+    st.error = null;
+    refreshReadmeNote(st);
+    let done = 0;
+    try {
+      while (done < maxChunks) {
+        const chunk = st.chunks.find((c) => !c.noTranslate && !c.zh);
+        if (!chunk) break;
+        if (detailReadme !== st || !state.detail || state.detail.id !== st.repo.id) return;
+        let zh = "";
+        if (state.aiCfg.key) zh = await translateReadmeChunkAI(chunk.raw);
+        else zh = await translateReadmeChunkFree(st.repo, chunk.raw, allowWait, st);
+        if (detailReadme !== st || !state.detail || state.detail.id !== st.repo.id) return;
+        if (!zh) break;
+        zh = restoreReadmeCodes(chunk.raw, zh, st.codeBlocks);
+        chunk.zh = zh;
+        cacheSet(readmeChunkKey(st.repo, chunk.raw), zh);
+        done++;
+        refreshReadmeZh();
+      }
+    } catch (err) {
+      if (detailReadme === st) st.error = err;
+    } finally {
+      st.running = false;
+      st.waitText = "";
+      if (detailReadme === st && state.detail && state.detail.id === st.repo.id) refreshReadmeNote(st);
+    }
+  }
+
   function loadReadme(repo) {
-    const el = $("#readme");
-    if (!el) return;
-    el.innerHTML = '<div class="readme-loading"><span class="spin"></span>正在读取项目说明…</div>';
+    const zhEl = $("#readme-zh");
+    const enEl = $("#readme-en");
+    if (!zhEl || !enEl) return;
+    detailReadme = null;
+    zhEl.innerHTML = '<div class="readme-loading"><span class="spin"></span>正在读取并翻译项目说明…</div>';
+    enEl.innerHTML = '<div class="readme-loading"><span class="spin"></span>正在读取原文…</div>';
     fetchReadme(repo).then((md) => {
       if (!state.detail || state.detail.id !== repo.id) return;
-      const el2 = $("#readme");
-      if (!el2) return;
-      el2.innerHTML = renderMarkdown(md);
-      const baseRaw = "https://raw.githubusercontent.com/" + repo.owner.login + "/" + repo.name + "/HEAD/";
-      const baseBlob = "https://github.com/" + repo.owner.login + "/" + repo.name + "/blob/HEAD/";
-
-      $$("img", el2).forEach((img) => {
-        let src = img.getAttribute("src") || "";
-        if (src && !/^(https?:)?\/\//i.test(src) && !/^data:image\//i.test(src)) {
-          try { src = new URL(src.replace(/^\.?\//, ""), baseRaw).href; img.setAttribute("src", src); } catch (e) { /* ignore */ }
-        }
-        img.setAttribute("loading", "lazy");
-        img.setAttribute("referrerpolicy", "no-referrer");
-        img.onerror = function () { this.style.display = "none"; };
-      });
-
-      $$("a", el2).forEach((a) => {
-        const href = a.getAttribute("href") || "";
-        if (!href) return;
-        if (href.charAt(0) === "#") { a.removeAttribute("href"); return; }
-        if (!/^https?:\/\//i.test(href) && !/^mailto:/i.test(href)) {
-          try { a.setAttribute("href", new URL(href.replace(/^\.?\//, ""), baseBlob).href); } catch (e) { /* ignore */ }
-        }
-        a.setAttribute("target", "_blank");
-        a.setAttribute("rel", "noopener noreferrer nofollow");
-      });
-
-      if (md.length >= 120000) {
-        const more = document.createElement("div");
-        more.className = "readme-more";
-        more.innerHTML = '项目说明较长，这里只展示了前一部分。<a href="' + esc(repo.html_url) + '" target="_blank" rel="noopener">去 GitHub 看完整内容 ↗</a>';
-        el2.appendChild(more);
+      const zh2 = $("#readme-zh");
+      const en2 = $("#readme-en");
+      if (!zh2 || !en2) return;
+      renderReadmeInto(en2, md, repo);
+      if (state.aiCfg.translate === false) {
+        zh2.innerHTML = '<div class="readme-fail">已关闭自动翻译。可以切换到「英文原文」查看原文，或到「我的」里重新打开「自动把英文简介和项目说明翻译成中文」。</div>';
+        return;
       }
-      // 图片加载失败兜底：把 <img> 隐藏，避免破图
+      const st = buildReadmeState(repo, md);
+      detailReadme = st;
+      refreshReadmeZh();
+      const pending = st.chunks.filter((c) => !c.noTranslate && !c.zh);
+      if (pending.length) {
+        const auto = state.aiCfg.key ? Math.min(6, pending.length) : 1;
+        translateReadmeChunks(auto, !state.aiCfg.key);
+      } else {
+        refreshReadmeNote(st);
+      }
     }).catch(() => {
       if (!state.detail || state.detail.id !== repo.id) return;
-      const el2 = $("#readme");
-      if (!el2) return;
-      el2.innerHTML = '<div class="readme-fail">没有读到这个项目的说明文档（可能不是网页可读的格式，或者网络不太稳定）。<br>' +
+      const zh2 = $("#readme-zh");
+      const en2 = $("#readme-en");
+      if (!zh2) return;
+      zh2.innerHTML = '<div class="readme-fail">没有读到这个项目的说明文档（可能不是网页可读的格式，或者网络不太稳定）。<br>' +
         '<a href="' + esc(repo.html_url) + '#readme" target="_blank" rel="noopener">去 GitHub 看项目主页 ↗</a></div>';
+      if (en2) en2.innerHTML = zh2.innerHTML;
     });
   }
 
@@ -1821,6 +2125,10 @@
       try { localStorage.removeItem(LS.aiCfg); } catch (e) { /* ignore */ }
       toast("AI 密钥已清除");
       render();
+    } else if (action === "readme-more") {
+      translateReadmeChunks(6, true);
+    } else if (action === "readme-lang") {
+      setReadmeLang(el.getAttribute("data-lang"));
     } else if (action === "clear-all") {
       clearAllData();
     }
