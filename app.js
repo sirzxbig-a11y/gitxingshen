@@ -27,6 +27,7 @@
   const README_TTL = 24 * 60 * 60 * 1000; // README 缓存 24 小时
 
   const CATEGORIES = [
+    { label: "中文精选", key: "curated" },
     { label: "推荐", key: "recommend" },
     { label: "AI", key: "ai" },
     { label: "效率", key: "efficiency" },
@@ -206,6 +207,12 @@
     close: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
   };
 
+  // 内置中文精选（curated.js）；打开首页就能直接看到中文标题，不依赖任何翻译接口
+  const CURATED_RAW = Array.isArray(window.GXS_CURATED) ? window.GXS_CURATED : [];
+  let curatedItems = [];
+  let curatedPool = [];
+  let curatedPos = 0;
+
   // ============================================================
   // 小工具
   // ============================================================
@@ -307,15 +314,27 @@
   function isEnglishDesc(text) {
     return !!text && /[A-Za-z]{4,}/.test(text) && !/[\u4e00-\u9fa5]/.test(text);
   }
-  function getZh(repo) {
-    if (!repo || !repo.description) return "";
+  function getZhCached(repo) {
+    if (!repo || !repo.description) return null;
     const obj = cacheGet(LS.zh + repo.id, ZH_TTL);
-    if (obj && obj.d === repo.description && obj.zh) return obj.zh;
-    return "";
+    if (obj && obj.d === repo.description && obj.zh) return obj;
+    return null;
   }
-  function setZh(repo, zh) {
+  function getZh(repo) {
+    const obj = getZhCached(repo);
+    if (obj) return obj.zh;
+    return (repo && repo.descZh) || "";
+  }
+  function getZhTitle(repo) {
+    const obj = getZhCached(repo);
+    if (obj && obj.title) return obj.title;
+    return (repo && repo.titleZh) || "";
+  }
+  function setZh(repo, zh, title) {
     if (!repo || !repo.description || !zh) return;
-    cacheSet(LS.zh + repo.id, { d: repo.description, zh: String(zh).trim().slice(0, 400) });
+    const old = getZhCached(repo);
+    const titleZh = title != null ? String(title).trim().slice(0, 30) : ((old && old.title) || (repo && repo.titleZh) || "");
+    cacheSet(LS.zh + repo.id, { d: repo.description, zh: String(zh).trim().slice(0, 400), title: titleZh });
   }
   function needsZh(repo) {
     if (!repo || !repo.description) return false;
@@ -505,6 +524,25 @@
     if (zhQueue.length && !zhWorking) processZhQueue();
   }
 
+  function initCurated() {
+    curatedItems = CURATED_RAW.map((c) => {
+      const r = trimRepo(c);
+      if (!r) return null;
+      r.titleZh = typeof c.titleZh === "string" ? c.titleZh : "";
+      r.descZh = typeof c.descZh === "string" ? c.descZh : "";
+      return r;
+    }).filter(Boolean);
+  }
+
+  function shuffleList(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
   function paletteFor(repo) {
     const p = PALETTES[hashCode(repo.full_name || repo.id) % PALETTES.length];
     return "linear-gradient(160deg, rgba(0,0,0,0.24), rgba(0,0,0,0) 48%), linear-gradient(135deg, " + p[0] + ", " + p[1] + ")";
@@ -541,7 +579,8 @@
       translate: true,
       autoExplain: true,
       mmEmail: "",
-      browserTranslate: false
+      browserTranslate: false,
+      cfgVersion: 2
     };
   }
   function loadAiCfg() {
@@ -555,7 +594,8 @@
       translate: saved.translate !== false,
       autoExplain: saved.autoExplain !== false,
       mmEmail: typeof saved.mmEmail === "string" ? saved.mmEmail.trim() : "",
-      browserTranslate: saved.browserTranslate === true
+      browserTranslate: saved.browserTranslate === true && saved.cfgVersion === 2,
+      cfgVersion: 2
     };
   }
   function loadAiLast() {
@@ -571,7 +611,7 @@
 
   const state = {
     view: "discover",      // discover | hot | ai | search | favorites | me
-    category: "推荐",
+    category: "中文精选",
     hotRange: "total",
     searchQuery: "",
     favorites: lsGet(LS.favorites, {}),
@@ -682,6 +722,23 @@
   function loadNextPage() {
     if (feed.loading || feed.done || !feed.query) return Promise.resolve();
     const seq = feed.seq;
+    if (feed.query.kind === "curated") {
+      feed.loading = true;
+      feed.error = null;
+      render();
+      return new Promise((resolve) => {
+        setTimeout(() => {
+          if (seq !== feed.seq) { resolve(); return; }
+          const next = curatedPool.slice(curatedPos, curatedPos + PER_PAGE);
+          curatedPos += next.length;
+          feed.items.push(...next);
+          feed.done = curatedPos >= curatedPool.length;
+          feed.loading = false;
+          render();
+          resolve();
+        }, 120);
+      });
+    }
     const page = feed.nextPage;
     feed.loading = true;
     feed.error = null;
@@ -715,6 +772,21 @@
     resetFeed("discover", label, { q, sort: "stars", order: "desc" }, start);
   }
 
+  function startCuratedFeed() {
+    curatedPool = shuffleList(curatedItems);
+    curatedPos = 0;
+    feed.kind = "curated";
+    feed.label = "中文精选";
+    feed.query = { kind: "curated" };
+    feed.nextPage = 1;
+    feed.items = [];
+    feed.total = curatedItems.length;
+    feed.done = curatedItems.length === 0;
+    feed.error = null;
+    feed.loading = false;
+    feed.seq++;
+  }
+
   function startHotFeed() {
     const def = HOT_RANGES.find((r) => r.key === state.hotRange) || HOT_RANGES[0];
     resetFeed("hot", def.label, { q: def.q(), sort: "stars", order: "desc" }, 1);
@@ -740,11 +812,12 @@
     const liked = !!state.likes[repo.id];
     const saved = !!state.favorites[repo.id];
     const topics = (repo.topics || []).slice(0, 4);
-    const zhDesc = browserMode && !opts.descZh ? "" : getZh(repo);
-    const translated = !!(opts.descZh || zhDesc);
+    const isCurated = !!repo.titleZh;
+    const zhDesc = browserMode && !opts.descZh && !isCurated ? "" : getZh(repo);
     const descText = opts.descZh || zhDesc || repo.description || "";
-    const titleText = descText || "这个项目还没有写简介";
-    const langAttr = browserMode && !opts.descZh && isEnglishDesc(descText) ? ' lang="en"' : "";
+    const shortTitle = opts.titleZh || opts.nameZh || getZhTitle(repo) || "";
+    const titleText = shortTitle || descText || "这个项目还没有写简介";
+    const langAttr = !shortTitle && browserMode && isEnglishDesc(titleText) ? ' lang="en"' : "";
     const tags = Array.isArray(opts.tagsZh) && opts.tagsZh.length
       ? opts.tagsZh.slice(0, 4).map((t) => '<span class="tag">#' + esc(t) + "</span>").join("")
       : topics.map((t) => '<button class="tag" data-action="topic" data-topic="' + esc(t) + '">#' + esc(t) + "</button>").join("");
@@ -757,8 +830,8 @@
           '<span class="card-repo">' + esc(repo.owner.login) + " / " + esc(repo.name) + "</span>" +
           '<span class="card-badges"><span class="pill star-pill">★ ' + fmtNum(repo.stargazers_count) + "</span>" + langPill + "</span>" +
         "</div>" +
-        (opts.nameZh ? '<div class="card-zh-name">✨ ' + esc(opts.nameZh) + "</div>" : "") +
-        '<h3 class="card-title' + (descText ? "" : " empty") + '"' + langAttr + (translated && repo.description ? ' title="' + esc(repo.description) + '"' : "") + ">" + esc(titleText) + "</h3>" +
+        '<h3 class="card-title' + (titleText ? "" : " empty") + '"' + langAttr + ((shortTitle || zhDesc) && repo.description ? ' title="' + esc(repo.description) + '"' : "") + ">" + esc(titleText) + "</h3>" +
+        (shortTitle ? '<p class="card-summary' + (descText ? "" : " empty") + '">' + (descText ? esc(descText) : "这个项目还没有写简介") + "</p>" : "") +
         (opts.reason ? '<div class="ai-reason"><b>✨ AI 推荐</b><span>' + esc(opts.reason) + "</span></div>" : "") +
         (tags ? '<div class="card-tags">' + tags + "</div>" : "") +
         '<div class="card-foot">' +
@@ -1071,9 +1144,12 @@
     const browserMode = !!state.aiCfg.browserTranslate;
     const liked = !!state.likes[repo.id];
     const saved = !!state.favorites[repo.id];
-    const zhDesc = browserMode ? "" : getZh(repo);
+    const isCurated = !!repo.titleZh;
+    const zhDesc = browserMode && !isCurated ? "" : getZh(repo);
     const descShown = zhDesc || repo.description;
-    const langAttr = browserMode && isEnglishDesc(descShown) ? ' lang="en"' : "";
+    const zhTitle = getZhTitle(repo);
+    const headline = zhTitle || descShown;
+    const langAttr = !zhTitle && browserMode && isEnglishDesc(descShown) ? ' lang="en"' : "";
     const tags = (repo.topics || []).map((t) => '<button class="tag" data-action="topic" data-topic="' + esc(t) + '">#' + esc(t) + "</button>").join("");
     const meta = [];
     meta.push('<span class="meta-pill">★ <b>' + fmtNum(repo.stargazers_count) + "</b> 星标</span>");
@@ -1087,7 +1163,8 @@
         '<button class="modal-close" data-action="close-detail" aria-label="关闭">' + ICONS.close + "</button>" +
         '<div class="modal-body">' +
           '<div class="detail-owner">' + esc(repo.owner.login) + " / " + esc(repo.name) + "</div>" +
-          '<h1 class="detail-title' + (descShown ? "" : " empty") + '"' + langAttr + (zhDesc && repo.description ? ' title="' + esc(repo.description) + '"' : "") + ">" + (descShown ? esc(descShown) : "这个项目还没有写简介。") + "</h1>" +
+          '<h1 class="detail-title' + (headline ? "" : " empty") + '"' + langAttr + (((zhTitle || zhDesc) && repo.description) ? ' title="' + esc(repo.description) + '"' : "") + ">" + (headline ? esc(headline) : "这个项目还没有写简介。") + "</h1>" +
+          (zhTitle && descShown ? '<p class="detail-desc">' + esc(descShown) + "</p>" : "") +
           (zhDesc && repo.description ? '<details class="orig-desc"><summary>查看英文原文</summary><p>' + esc(repo.description) + "</p></details>" : "") +
           (tags ? '<div class="card-tags">' + tags + "</div>" : "") +
           '<div class="detail-meta">' + meta.join("") + "</div>" +
@@ -1174,11 +1251,18 @@
     if (!state.detail || state.detail.id !== repo.id || state.aiCfg.browserTranslate) return;
     const zh = getZh(repo);
     if (!zh) return;
-    const el = document.querySelector(".modal .detail-title");
-    if (!el) return;
-    el.textContent = zh;
-    el.classList.remove("empty");
-    if (repo.description) el.setAttribute("title", repo.description);
+    const titleEl = document.querySelector(".modal .detail-title");
+    const descEl = document.querySelector(".modal .detail-desc");
+    if (!titleEl) return;
+    let anchor = titleEl;
+    if (descEl) {
+      descEl.textContent = zh;
+      anchor = descEl;
+    } else {
+      titleEl.textContent = zh;
+      titleEl.classList.remove("empty");
+      if (repo.description) titleEl.setAttribute("title", repo.description);
+    }
     if (!document.querySelector(".modal .orig-desc") && repo.description) {
       const details = document.createElement("details");
       details.className = "orig-desc";
@@ -1188,7 +1272,7 @@
       p.textContent = repo.description;
       details.appendChild(summary);
       details.appendChild(p);
-      if (el.parentNode) el.parentNode.insertBefore(details, el.nextSibling);
+      if (anchor.parentNode) anchor.parentNode.insertBefore(details, anchor.nextSibling);
     }
   }
 
@@ -1832,7 +1916,11 @@
         });
       });
       if (!picked.length) throw new Error("AI 没有挑出合适的项目，换个说法再试试");
-      picked.forEach((x) => { if (x.descZh) setZh(x.repo, x.descZh); });
+      picked.forEach((x) => {
+        if (x.descZh) setZh(x.repo, x.descZh, x.nameZh);
+        if (x.nameZh) x.repo.titleZh = x.nameZh;
+        if (x.descZh) x.repo.descZh = x.descZh;
+      });
 
       const last = { query: requirement, understanding, results: picked.slice(0, 12), ts: Date.now() };
       state.ai.last = last;
@@ -1998,7 +2086,11 @@
     if (state.searchOpen) closeSearch();
     if (tab === "discover") {
       state.view = "discover";
-      if (feed.kind !== "discover" || !feed.query) startDiscoverFeed(state.category, true);
+      if (state.category === "中文精选") {
+        if (feed.kind !== "curated" || !feed.query || feed.query.kind !== "curated") startCuratedFeed();
+      } else if (feed.kind !== "discover" || !feed.query) {
+        startDiscoverFeed(state.category, true);
+      }
       window.scrollTo(0, 0);
       render();
       if (feed.items.length === 0 && !feed.loading && !feed.error) loadNextPage();
@@ -2082,12 +2174,14 @@
       const label = el.getAttribute("data-label");
       state.category = label;
       state.view = "discover";
-      startDiscoverFeed(label, true);
+      if (label === "中文精选") startCuratedFeed();
+      else startDiscoverFeed(label, true);
       window.scrollTo(0, 0);
       render();
       loadNextPage();
     } else if (action === "refresh") {
-      startDiscoverFeed(state.category, true);
+      if (state.category === "中文精选") startCuratedFeed();
+      else startDiscoverFeed(state.category, true);
       window.scrollTo(0, 0);
       render();
       loadNextPage();
@@ -2219,7 +2313,8 @@
         translate: translateVal,
         autoExplain: autoExplainVal,
         mmEmail: mmEmailVal,
-        browserTranslate: browserTranslateVal
+        browserTranslate: browserTranslateVal,
+        cfgVersion: 2
       };
       lsSet(LS.aiCfg, state.aiCfg);
       state.ai.error = null;
@@ -2263,7 +2358,9 @@
   // 启动
   // ============================================================
   function init() {
+    initCurated();
     applyTranslateMode();
+    if (curatedItems.length) remember(curatedItems);
     Object.values(state.favorites).forEach((r) => { if (r && r.id != null) repoIndex.set(r.id, r); });
     state.history.forEach((h) => { if (h && h.repo && h.repo.id != null) repoIndex.set(h.repo.id, h.repo); });
     if (state.ai.last && Array.isArray(state.ai.last.results)) {
@@ -2274,8 +2371,9 @@
     }
 
     state.view = "discover";
-    state.category = "推荐";
-    startDiscoverFeed("推荐", true);
+    state.category = curatedItems.length ? "中文精选" : "推荐";
+    if (curatedItems.length) startCuratedFeed();
+    else startDiscoverFeed("推荐", true);
     render();
     loadNextPage();
   }

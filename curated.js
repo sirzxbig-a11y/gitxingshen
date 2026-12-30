@@ -1,0 +1,1336 @@
+// 内置中文精选（人工整理中文标题与简介；tools/build-curated.mjs 可重新生成）
+window.GXS_CURATED = [
+  {
+    "id": 132750724,
+    "name": "build-your-own-x",
+    "full_name": "codecrafters-io/build-your-own-x",
+    "description": "Master programming by recreating your favorite technologies from scratch.",
+    "topics": [
+      "awesome-list",
+      "free",
+      "programming",
+      "tutorial-code",
+      "tutorial-exercises",
+      "tutorials"
+    ],
+    "stargazers_count": 572114,
+    "forks_count": 53301,
+    "language": "Markdown",
+    "html_url": "https://github.com/codecrafters-io/build-your-own-x",
+    "owner": {
+      "login": "codecrafters-io",
+      "avatar_url": "https://avatars.githubusercontent.com/u/58904235?v=4"
+    },
+    "updated_at": "2026-12-30T03:09:44Z",
+    "pushed_at": "2026-12-29T09:34:01Z",
+    "created_at": "2018-05-09T12:03:18Z",
+    "license": "",
+    "homepage": "https://codecrafters.io",
+    "titleZh": "从零重造轮子学编程",
+    "descZh": "跟着教程亲手重写数据库、编译器、操作系统等经典技术，边做边学编程。"
+  },
+  {
+    "id": 21737465,
+    "name": "awesome",
+    "full_name": "sindresorhus/awesome",
+    "description": "😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]",
+    "topics": [
+      "awesome",
+      "awesome-list",
+      "lists",
+      "resources",
+      "unicorns"
+    ],
+    "stargazers_count": 560900,
+    "forks_count": 39422,
+    "language": "",
+    "html_url": "https://github.com/sindresorhus/awesome",
+    "owner": {
+      "login": "sindresorhus",
+      "avatar_url": "https://avatars.githubusercontent.com/u/170270?v=4"
+    },
+    "updated_at": "2026-12-30T03:08:38Z",
+    "pushed_at": "2026-09-02T02:10:47Z",
+    "created_at": "2014-07-11T13:42:37Z",
+    "license": "CC0-1.0",
+    "homepage": "",
+    "titleZh": "Awesome 精选资源清单",
+    "descZh": "汇总各类有趣主题的高质量资源列表，找学习资料和工具很方便。"
+  },
+  {
+    "id": 1209966933,
+    "name": "rea",
+    "full_name": "morluto/rea",
+    "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
+    "topics": [
+      "agent-skills",
+      "ai",
+      "android",
+      "blood",
+      "claude-code",
+      "cli",
+      "cpp",
+      "dsh-plugin"
+    ],
+    "stargazers_count": 515833,
+    "forks_count": 122057,
+    "language": "TypeScript",
+    "html_url": "https://github.com/morluto/rea",
+    "owner": {
+      "login": "morluto",
+      "avatar_url": "https://avatars.githubusercontent.com/u/76467478?v=4"
+    },
+    "updated_at": "2026-12-30T03:10:13Z",
+    "pushed_at": "2026-12-30T03:09:49Z",
+    "created_at": "2026-04-14T00:51:32Z",
+    "license": "MIT",
+    "homepage": "https://rea.tools",
+    "titleZh": "逆向工程瑞士军刀",
+    "descZh": "从 App 行为到原生二进制都能逆向分析，帮你快速理解并改造软件。"
+  },
+  {
+    "id": 54346799,
+    "name": "public-apis",
+    "full_name": "public-apis/public-apis",
+    "description": "A collective list of free APIs",
+    "topics": [
+      "api",
+      "apis",
+      "dataset",
+      "development",
+      "free",
+      "list",
+      "lists",
+      "open-source"
+    ],
+    "stargazers_count": 507173,
+    "forks_count": 58028,
+    "language": "Python",
+    "html_url": "https://github.com/public-apis/public-apis",
+    "owner": {
+      "login": "public-apis",
+      "avatar_url": "https://avatars.githubusercontent.com/u/51121562?v=4"
+    },
+    "updated_at": "2026-12-30T03:06:52Z",
+    "pushed_at": "2026-12-27T07:32:06Z",
+    "created_at": "2016-03-20T23:49:42Z",
+    "license": "MIT",
+    "homepage": "https://APILayer.com/?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo",
+    "titleZh": "免费 API 大全",
+    "descZh": "程序员常用的免费接口合集，按领域分类，做项目找数据接口很方便。"
+  },
+  {
+    "id": 28457823,
+    "name": "freeCodeCamp",
+    "full_name": "freeCodeCamp/freeCodeCamp",
+    "description": "freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.",
+    "topics": [
+      "careers",
+      "certification",
+      "community",
+      "curriculum",
+      "d3",
+      "education",
+      "freecodecamp",
+      "javascript"
+    ],
+    "stargazers_count": 460714,
+    "forks_count": 46897,
+    "language": "TypeScript",
+    "html_url": "https://github.com/freeCodeCamp/freeCodeCamp",
+    "owner": {
+      "login": "freeCodeCamp",
+      "avatar_url": "https://avatars.githubusercontent.com/u/9892522?v=4"
+    },
+    "updated_at": "2026-12-30T03:02:02Z",
+    "pushed_at": "2026-12-29T07:12:23Z",
+    "created_at": "2014-12-24T17:49:19Z",
+    "license": "BSD-3-Clause",
+    "homepage": "https://contribute.freecodecamp.org",
+    "titleZh": "免费编程学习社区",
+    "descZh": "开源免费的编程课程和练习平台，覆盖数学、编程与计算机科学。"
+  },
+  {
+    "id": 13491895,
+    "name": "free-programming-books",
+    "full_name": "EbookFoundation/free-programming-books",
+    "description": ":books: Freely available programming books",
+    "topics": [
+      "books",
+      "education",
+      "hacktoberfest",
+      "list",
+      "resource"
+    ],
+    "stargazers_count": 404577,
+    "forks_count": 67467,
+    "language": "Python",
+    "html_url": "https://github.com/EbookFoundation/free-programming-books",
+    "owner": {
+      "login": "EbookFoundation",
+      "avatar_url": "https://avatars.githubusercontent.com/u/14127308?v=4"
+    },
+    "updated_at": "2026-12-30T03:03:08Z",
+    "pushed_at": "2026-12-29T17:01:50Z",
+    "created_at": "2013-10-11T06:50:37Z",
+    "license": "CC-BY-4.0",
+    "homepage": "https://ebookfoundation.github.io/free-programming-books/",
+    "titleZh": "免费编程电子书合集",
+    "descZh": "收集全球免费可读的编程书籍与学习资料，按语言和主题分类。"
+  },
+  {
+    "id": 1103012935,
+    "name": "openclaw",
+    "full_name": "openclaw/openclaw",
+    "description": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 ",
+    "topics": [
+      "ai",
+      "assistant",
+      "crustacean",
+      "molty",
+      "openclaw",
+      "own-your-data",
+      "personal"
+    ],
+    "stargazers_count": 397060,
+    "forks_count": 83304,
+    "language": "TypeScript",
+    "html_url": "https://github.com/openclaw/openclaw",
+    "owner": {
+      "login": "openclaw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/252820863?v=4"
+    },
+    "updated_at": "2026-12-30T03:10:11Z",
+    "pushed_at": "2026-12-30T03:10:12Z",
+    "created_at": "2025-11-24T10:16:47Z",
+    "license": "MIT",
+    "homepage": "https://openclaw.ai",
+    "titleZh": "能直接干活的 AI 助手",
+    "descZh": "跨平台、跨系统的 AI 助手，真的能帮你完成各种操作。"
+  },
+  {
+    "id": 83222441,
+    "name": "system-design-primer",
+    "full_name": "donnemartin/system-design-primer",
+    "description": "Learn how to design large-scale systems. Prep for the system design interview.  Includes Anki flashcards.",
+    "topics": [
+      "design",
+      "design-patterns",
+      "design-system",
+      "development",
+      "interview",
+      "interview-practice",
+      "interview-questions",
+      "programming"
+    ],
+    "stargazers_count": 382113,
+    "forks_count": 59676,
+    "language": "Python",
+    "html_url": "https://github.com/donnemartin/system-design-primer",
+    "owner": {
+      "login": "donnemartin",
+      "avatar_url": "https://avatars.githubusercontent.com/u/5458997?v=4"
+    },
+    "updated_at": "2026-12-30T03:02:36Z",
+    "pushed_at": "2026-09-15T01:10:09Z",
+    "created_at": "2017-02-26T16:15:28Z",
+    "license": "",
+    "homepage": "",
+    "titleZh": "系统设计入门指南",
+    "descZh": "学习如何设计大型系统的开源指南，包含面试准备和 Anki 记忆卡片。"
+  },
+  {
+    "id": 85077558,
+    "name": "developer-roadmap",
+    "full_name": "nilbuild/developer-roadmap",
+    "description": "Interactive roadmaps, guides and other educational content to help developers grow in their careers.",
+    "topics": [
+      "angular-roadmap",
+      "backend-roadmap",
+      "blockchain-roadmap",
+      "computer-science",
+      "dba-roadmap",
+      "developer-roadmap",
+      "devops-roadmap",
+      "frontend-roadmap"
+    ],
+    "stargazers_count": 374787,
+    "forks_count": 45560,
+    "language": "TypeScript",
+    "html_url": "https://github.com/nilbuild/developer-roadmap",
+    "owner": {
+      "login": "nilbuild",
+      "avatar_url": "https://avatars.githubusercontent.com/u/4921183?v=4"
+    },
+    "updated_at": "2026-12-30T02:15:55Z",
+    "pushed_at": "2026-12-28T15:37:26Z",
+    "created_at": "2017-03-15T13:45:52Z",
+    "license": "",
+    "homepage": "https://roadmap.sh",
+    "titleZh": "开发者成长路线图",
+    "descZh": "交互式学习路线图与指南，帮你规划从前端到后端的开发者成长路径。"
+  },
+  {
+    "id": 60493101,
+    "name": "coding-interview-university",
+    "full_name": "jwasham/coding-interview-university",
+    "description": "A complete computer science study plan to become a software engineer.",
+    "topics": [
+      "algorithm",
+      "algorithms",
+      "coding-interview",
+      "coding-interviews",
+      "computer-science",
+      "data-structures",
+      "interview",
+      "interview-prep"
+    ],
+    "stargazers_count": 366290,
+    "forks_count": 85217,
+    "language": "",
+    "html_url": "https://github.com/jwasham/coding-interview-university",
+    "owner": {
+      "login": "jwasham",
+      "avatar_url": "https://avatars.githubusercontent.com/u/3771963?v=4"
+    },
+    "updated_at": "2026-12-30T03:10:26Z",
+    "pushed_at": "2026-11-07T16:03:02Z",
+    "created_at": "2016-06-06T02:34:12Z",
+    "license": "CC-BY-SA-4.0",
+    "homepage": "",
+    "titleZh": "编程面试自学计划",
+    "descZh": "一份完整的计算机科学自学路线图，帮助你为软件工程师面试做好准备。"
+  },
+  {
+    "id": 1148788086,
+    "name": "skills",
+    "full_name": "mattpocock/skills",
+    "description": "Skills for Real Engineers. Straight from my .agents directory.",
+    "topics": [],
+    "stargazers_count": 361012,
+    "forks_count": 30551,
+    "language": "Shell",
+    "html_url": "https://github.com/mattpocock/skills",
+    "owner": {
+      "login": "mattpocock",
+      "avatar_url": "https://avatars.githubusercontent.com/u/28293365?v=4"
+    },
+    "updated_at": "2026-12-30T03:10:17Z",
+    "pushed_at": "2026-12-28T16:13:44Z",
+    "created_at": "2026-02-03T11:15:53Z",
+    "license": "MIT",
+    "homepage": "https://aihero.dev/skills",
+    "titleZh": "实战工程师技能包",
+    "descZh": "资深工程师分享的 AI 编程技能与工作流，直接来自作者自己的技能目录。"
+  },
+  {
+    "id": 36633370,
+    "name": "awesome-selfhosted",
+    "full_name": "awesome-selfhosted/awesome-selfhosted",
+    "description": "A list of Free Software network services and web applications which can be hosted on your own servers",
+    "topics": [
+      "awesome",
+      "awesome-list",
+      "cloud",
+      "free-software",
+      "hosting",
+      "privacy",
+      "self-hosted",
+      "selfhosted"
+    ],
+    "stargazers_count": 351329,
+    "forks_count": 16307,
+    "language": "",
+    "html_url": "https://github.com/awesome-selfhosted/awesome-selfhosted",
+    "owner": {
+      "login": "awesome-selfhosted",
+      "avatar_url": "https://avatars.githubusercontent.com/u/24270415?v=4"
+    },
+    "updated_at": "2026-12-30T03:09:30Z",
+    "pushed_at": "2026-12-28T19:39:39Z",
+    "created_at": "2015-06-01T02:33:17Z",
+    "license": "",
+    "homepage": "https://awesome-selfhosted.net/",
+    "titleZh": "自托管软件清单",
+    "descZh": "汇总可部署在自己服务器上的免费网络服务与网页应用，自己掌控数据。"
+  },
+  {
+    "id": 1073224795,
+    "name": "superpowers",
+    "full_name": "obra/superpowers",
+    "description": "An agentic skills framework & software development methodology that works.",
+    "topics": [
+      "ai",
+      "brainstorming",
+      "coding",
+      "obra",
+      "sdlc",
+      "skills",
+      "subagent-driven-development",
+      "superpowers"
+    ],
+    "stargazers_count": 345636,
+    "forks_count": 30634,
+    "language": "Shell",
+    "html_url": "https://github.com/obra/superpowers",
+    "owner": {
+      "login": "obra",
+      "avatar_url": "https://avatars.githubusercontent.com/u/45416?v=4"
+    },
+    "updated_at": "2026-12-30T03:02:01Z",
+    "pushed_at": "2026-12-25T21:18:50Z",
+    "created_at": "2025-10-09T19:45:18Z",
+    "license": "MIT",
+    "homepage": "",
+    "titleZh": "AI 代理技能框架",
+    "descZh": "一套面向 AI 编程代理的技能框架与开发方法，让代理更高效地协作写代码。"
+  },
+  {
+    "id": 21289110,
+    "name": "awesome-python",
+    "full_name": "vinta/awesome-python",
+    "description": "The definitive list that answers \"I want to do X in Python, which tool should I use?\"",
+    "topics": [
+      "awesome",
+      "awesome-list",
+      "python",
+      "python-frameworks",
+      "python-libraries",
+      "python-tools"
+    ],
+    "stargazers_count": 343459,
+    "forks_count": 29286,
+    "language": "Python",
+    "html_url": "https://github.com/vinta/awesome-python",
+    "owner": {
+      "login": "vinta",
+      "avatar_url": "https://avatars.githubusercontent.com/u/652070?v=4"
+    },
+    "updated_at": "2026-12-30T03:09:33Z",
+    "pushed_at": "2026-12-29T07:41:06Z",
+    "created_at": "2014-06-27T21:00:06Z",
+    "license": "",
+    "homepage": "https://awesome-python.com/",
+    "titleZh": "Python 工具资源大全",
+    "descZh": "想用 Python 做某件事该选哪个库？这份清单按用途整理好了优质工具。"
+  },
+  {
+    "id": 1136590548,
+    "name": "ECC",
+    "full_name": "affaan-m/ECC",
+    "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+    "topics": [
+      "ai-agents",
+      "anthropic",
+      "claude",
+      "claude-code",
+      "developer-tools",
+      "llm",
+      "mcp",
+      "productivity"
+    ],
+    "stargazers_count": 331787,
+    "forks_count": 48273,
+    "language": "JavaScript",
+    "html_url": "https://github.com/affaan-m/ECC",
+    "owner": {
+      "login": "affaan-m",
+      "avatar_url": "https://avatars.githubusercontent.com/u/124439313?v=4"
+    },
+    "updated_at": "2026-12-30T03:09:25Z",
+    "pushed_at": "2026-12-29T00:17:44Z",
+    "created_at": "2026-01-18T00:51:51Z",
+    "license": "MIT",
+    "homepage": "https://ecc.tools",
+    "titleZh": "AI 代理性能优化套件",
+    "descZh": "为 Claude Code、Codex 等编程代理提供技能、记忆、安全和研究流程优化的工具集。"
+  },
+  {
+    "id": 1333065091,
+    "name": "deepseek-harness",
+    "full_name": "deepseek-ai/deepseek-harness",
+    "description": "DeepSeek Harness: Everything is a Plugin.",
+    "topics": [
+      "ai-agents",
+      "cordis",
+      "dsh",
+      "dsh-plugin"
+    ],
+    "stargazers_count": 302452,
+    "forks_count": 38127,
+    "language": "TypeScript",
+    "html_url": "https://github.com/deepseek-ai/deepseek-harness",
+    "owner": {
+      "login": "deepseek-ai",
+      "avatar_url": "https://avatars.githubusercontent.com/u/148330874?v=4"
+    },
+    "updated_at": "2026-12-30T03:09:43Z",
+    "pushed_at": "2026-12-29T13:05:22Z",
+    "created_at": "2026-08-13T11:56:32Z",
+    "license": "MIT",
+    "homepage": "https://deepseek.com/harness",
+    "titleZh": "DeepSeek 智能体框架",
+    "descZh": "DeepSeek 开源的智能体运行框架，一切皆插件，可灵活扩展能力。"
+  },
+  {
+    "id": 1024554267,
+    "name": "hermes-agent",
+    "full_name": "NousResearch/hermes-agent",
+    "description": "The agent that grows with you",
+    "topics": [
+      "ai",
+      "ai-agent",
+      "ai-agents",
+      "anthropic",
+      "chatgpt",
+      "claude",
+      "claude-code",
+      "codex"
+    ],
+    "stargazers_count": 277589,
+    "forks_count": 63837,
+    "language": "Python",
+    "html_url": "https://github.com/NousResearch/hermes-agent",
+    "owner": {
+      "login": "NousResearch",
+      "avatar_url": "https://avatars.githubusercontent.com/u/134168893?v=4"
+    },
+    "updated_at": "2026-12-30T03:08:29Z",
+    "pushed_at": "2026-12-30T03:10:40Z",
+    "created_at": "2025-07-22T22:22:28Z",
+    "license": "",
+    "homepage": "https://hermesagent.com",
+    "titleZh": "会成长的 AI 代理",
+    "descZh": "能随着使用不断积累和改进的 AI 智能体，帮你处理研究与日常任务。"
+  },
+  {
+    "id": 787076358,
+    "name": "firecrawl",
+    "full_name": "firecrawl/firecrawl",
+    "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+    "topics": [
+      "ai",
+      "ai-agents",
+      "ai-crawler",
+      "ai-scraping",
+      "ai-search",
+      "crawler",
+      "data-extraction",
+      "html-to-markdown"
+    ],
+    "stargazers_count": 225567,
+    "forks_count": 11771,
+    "language": "TypeScript",
+    "html_url": "https://github.com/firecrawl/firecrawl",
+    "owner": {
+      "login": "firecrawl",
+      "avatar_url": "https://avatars.githubusercontent.com/u/135057108?v=4"
+    },
+    "updated_at": "2026-12-30T03:07:59Z",
+    "pushed_at": "2026-12-30T02:00:55Z",
+    "created_at": "2024-04-15T21:02:29Z",
+    "license": "AGPL-3.0",
+    "homepage": "https://firecrawl.dev",
+    "titleZh": "给 AI 用的网页抓取工具",
+    "descZh": "把网站内容转换成 AI 易读的数据，让智能体能够联网搜索和抓取信息。"
+  },
+  {
+    "id": 193215554,
+    "name": "n8n",
+    "full_name": "n8n-io/n8n",
+    "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+    "topics": [
+      "ai",
+      "apis",
+      "automation",
+      "cli",
+      "data-flow",
+      "development",
+      "integration-framework",
+      "integrations"
+    ],
+    "stargazers_count": 215992,
+    "forks_count": 62039,
+    "language": "TypeScript",
+    "html_url": "https://github.com/n8n-io/n8n",
+    "owner": {
+      "login": "n8n-io",
+      "avatar_url": "https://avatars.githubusercontent.com/u/45487711?v=4"
+    },
+    "updated_at": "2026-12-30T03:06:57Z",
+    "pushed_at": "2026-12-30T02:46:22Z",
+    "created_at": "2019-06-22T09:24:21Z",
+    "license": "",
+    "homepage": "https://n8n.io",
+    "titleZh": "可视化自动化工作流",
+    "descZh": "带原生 AI 能力的流程自动化平台，拖拽连接 400 多种服务，支持自托管。"
+  },
+  {
+    "id": 614765452,
+    "name": "AutoGPT",
+    "full_name": "Significant-Gravitas/AutoGPT",
+    "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+    "topics": [
+      "agentic-ai",
+      "agentic-workflow",
+      "agents",
+      "ai",
+      "ai-agent-builder",
+      "ai-agents",
+      "artificial-intelligence",
+      "automation"
+    ],
+    "stargazers_count": 188820,
+    "forks_count": 45754,
+    "language": "Python",
+    "html_url": "https://github.com/Significant-Gravitas/AutoGPT",
+    "owner": {
+      "login": "Significant-Gravitas",
+      "avatar_url": "https://avatars.githubusercontent.com/u/130738209?v=4"
+    },
+    "updated_at": "2026-12-30T02:14:14Z",
+    "pushed_at": "2026-12-30T03:08:52Z",
+    "created_at": "2023-03-16T09:21:07Z",
+    "license": "",
+    "homepage": "https://agpt.co",
+    "titleZh": "AI 专家团队平台",
+    "descZh": "给你一支由 AI 专家组成的团队，覆盖研究、内容、销售和运营等任务。"
+  },
+  {
+    "id": 574523116,
+    "name": "prompts.chat",
+    "full_name": "f/prompts.chat",
+    "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+    "topics": [
+      "ai",
+      "artificial-intelligence",
+      "awesome-list",
+      "chatgpt",
+      "chatgpt-prompts",
+      "claude",
+      "gemini",
+      "gpt"
+    ],
+    "stargazers_count": 181802,
+    "forks_count": 22976,
+    "language": "MDX",
+    "html_url": "https://github.com/f/prompts.chat",
+    "owner": {
+      "login": "f",
+      "avatar_url": "https://avatars.githubusercontent.com/u/196477?v=4"
+    },
+    "updated_at": "2026-12-30T03:10:30Z",
+    "pushed_at": "2026-12-29T07:07:32Z",
+    "created_at": "2022-12-05T13:54:13Z",
+    "license": "",
+    "homepage": "https://prompts.chat",
+    "titleZh": "ChatGPT 提示词社区",
+    "descZh": "分享和发现社区创作的 AI 提示词，完全开源，也可以自己部署。"
+  },
+  {
+    "id": 527591471,
+    "name": "stable-diffusion-webui",
+    "full_name": "AUTOMATIC1111/stable-diffusion-webui",
+    "description": "Stable Diffusion web UI",
+    "topics": [
+      "ai",
+      "ai-art",
+      "deep-learning",
+      "diffusion",
+      "gradio",
+      "image-generation",
+      "image2image",
+      "img2img"
+    ],
+    "stargazers_count": 165538,
+    "forks_count": 30330,
+    "language": "Python",
+    "html_url": "https://github.com/AUTOMATIC1111/stable-diffusion-webui",
+    "owner": {
+      "login": "AUTOMATIC1111",
+      "avatar_url": "https://avatars.githubusercontent.com/u/20920490?v=4"
+    },
+    "updated_at": "2026-12-30T02:46:13Z",
+    "pushed_at": "2026-03-02T07:00:53Z",
+    "created_at": "2022-08-22T14:05:26Z",
+    "license": "AGPL-3.0",
+    "homepage": "",
+    "titleZh": "Stable Diffusion 网页界面",
+    "descZh": "Stable Diffusion 的网页操作界面，在浏览器里生成和编辑 AI 图片。"
+  },
+  {
+    "id": 626805178,
+    "name": "dify",
+    "full_name": "langgenius/dify",
+    "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+    "topics": [
+      "agent",
+      "agentic-ai",
+      "agentic-framework",
+      "agentic-workflow",
+      "ai",
+      "automation",
+      "claude",
+      "deepseek"
+    ],
+    "stargazers_count": 163960,
+    "forks_count": 26057,
+    "language": "Python",
+    "html_url": "https://github.com/langgenius/dify",
+    "owner": {
+      "login": "langgenius",
+      "avatar_url": "https://avatars.githubusercontent.com/u/127165244?v=4"
+    },
+    "updated_at": "2026-12-30T03:00:20Z",
+    "pushed_at": "2026-12-30T02:51:11Z",
+    "created_at": "2023-04-12T07:40:24Z",
+    "license": "Apache-2.0",
+    "homepage": "https://dify.ai",
+    "titleZh": "AI 应用开发平台",
+    "descZh": "在一个工作区里搭建智能体工作流、RAG 应用并接入各类模型和工具。"
+  },
+  {
+    "id": 701547123,
+    "name": "open-webui",
+    "full_name": "open-webui/open-webui",
+    "description": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)",
+    "topics": [
+      "ai",
+      "llm",
+      "llm-ui",
+      "llm-webui",
+      "llms",
+      "mcp",
+      "ollama",
+      "ollama-webui"
+    ],
+    "stargazers_count": 162487,
+    "forks_count": 23524,
+    "language": "Svelte",
+    "html_url": "https://github.com/open-webui/open-webui",
+    "owner": {
+      "login": "open-webui",
+      "avatar_url": "https://avatars.githubusercontent.com/u/158137808?v=4"
+    },
+    "updated_at": "2026-12-30T03:09:29Z",
+    "pushed_at": "2026-12-30T02:24:06Z",
+    "created_at": "2023-10-06T22:08:27Z",
+    "license": "",
+    "homepage": "https://openwebui.com",
+    "titleZh": "本地大模型聊天界面",
+    "descZh": "好用的 AI 聊天界面，支持 Ollama、OpenAI 等模型，可自托管。"
+  },
+  {
+    "id": 132464395,
+    "name": "JavaGuide",
+    "full_name": "Snailclimb/JavaGuide",
+    "description": "从 Java 面试到后端 + AI 全栈开发，覆盖 Java、Go、Python、计算机基础、数据库、分布式、高并发、系统设计、AI 应用开发和 AI 编程。",
+    "topics": [
+      "agent",
+      "ai",
+      "context-engineering",
+      "deepseek",
+      "interview",
+      "java",
+      "mcp",
+      "mysql"
+    ],
+    "stargazers_count": 160045,
+    "forks_count": 46022,
+    "language": "JavaScript",
+    "html_url": "https://github.com/Snailclimb/JavaGuide",
+    "owner": {
+      "login": "Snailclimb",
+      "avatar_url": "https://avatars.githubusercontent.com/u/29880145?v=4"
+    },
+    "updated_at": "2026-12-30T03:03:59Z",
+    "pushed_at": "2026-12-29T16:00:35Z",
+    "created_at": "2018-05-07T13:27:00Z",
+    "license": "Apache-2.0",
+    "homepage": "https://javaguide.cn",
+    "titleZh": "Java 后端面试指南",
+    "descZh": "从 Java 面试到后端与 AI 全栈开发，覆盖基础、数据库、分布式和高并发。"
+  },
+  {
+    "id": 1042367133,
+    "name": "spec-kit",
+    "full_name": "github/spec-kit",
+    "description": "💫 Toolkit to help you get started with SDD or any other process!",
+    "topics": [
+      "ai",
+      "copilot",
+      "development",
+      "engineering",
+      "prd",
+      "spec",
+      "spec-driven"
+    ],
+    "stargazers_count": 157579,
+    "forks_count": 14123,
+    "language": "Python",
+    "html_url": "https://github.com/github/spec-kit",
+    "owner": {
+      "login": "github",
+      "avatar_url": "https://avatars.githubusercontent.com/u/9919?v=4"
+    },
+    "updated_at": "2026-12-30T03:06:43Z",
+    "pushed_at": "2026-12-24T21:53:14Z",
+    "created_at": "2025-08-21T22:54:31Z",
+    "license": "MIT",
+    "homepage": "https://github.github.com/spec-kit/",
+    "titleZh": "规范驱动开发工具包",
+    "descZh": "帮你上手规范驱动开发（SDD）的工具包，让 AI 写代码更有章法。"
+  },
+  {
+    "id": 589831718,
+    "name": "ComfyUI",
+    "full_name": "Comfy-Org/ComfyUI",
+    "description": "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world.",
+    "topics": [
+      "ai",
+      "comfy",
+      "comfyui",
+      "python",
+      "pytorch",
+      "stable-diffusion"
+    ],
+    "stargazers_count": 153840,
+    "forks_count": 18600,
+    "language": "Python",
+    "html_url": "https://github.com/Comfy-Org/ComfyUI",
+    "owner": {
+      "login": "Comfy-Org",
+      "avatar_url": "https://avatars.githubusercontent.com/u/166579949?v=4"
+    },
+    "updated_at": "2026-12-30T03:06:10Z",
+    "pushed_at": "2026-12-29T21:34:51Z",
+    "created_at": "2023-01-17T03:15:56Z",
+    "license": "GPL-3.0",
+    "homepage": "https://www.comfy.org/",
+    "titleZh": "节点式 AI 绘图界面",
+    "descZh": "模块化的扩散模型图形界面与后端，用节点连线搭工作流，支持本地运行。"
+  },
+  {
+    "id": 552661142,
+    "name": "langchain",
+    "full_name": "langchain-ai/langchain",
+    "description": "The agent engineering platform.",
+    "topics": [
+      "agents",
+      "ai",
+      "ai-agents",
+      "anthropic",
+      "chatgpt",
+      "deepagents",
+      "enterprise",
+      "framework"
+    ],
+    "stargazers_count": 151338,
+    "forks_count": 25413,
+    "language": "Python",
+    "html_url": "https://github.com/langchain-ai/langchain",
+    "owner": {
+      "login": "langchain-ai",
+      "avatar_url": "https://avatars.githubusercontent.com/u/126733545?v=4"
+    },
+    "updated_at": "2026-12-30T03:09:23Z",
+    "pushed_at": "2026-12-30T00:06:47Z",
+    "created_at": "2022-10-17T02:58:36Z",
+    "license": "MIT",
+    "homepage": "https://docs.langchain.com/langchain/",
+    "titleZh": "AI 智能体开发框架",
+    "descZh": "用于构建大模型应用和智能体的开发平台，连接模型、工具与数据。"
+  },
+  {
+    "id": 943398999,
+    "name": "system-prompts-and-models-of-ai-tools",
+    "full_name": "x1xhlol/system-prompts-and-models-of-ai-tools",
+    "description": "FULL Augment Code, Claude Code, Cluely, CodeBuddy, Comet, Cursor, Devin AI, Junie, Kiro, Leap.new, Lovable, Manus, NotionAI, Orchids.app, Perplexity, Poke, Qoder, Replit, Same.dev, Trae, Traycer AI, VSCode Agent, Warp.dev, Windsurf, Xcode, Z.ai Code, Dia & v0. (And other Open Sourced) System Prompts, Internal Tools & AI Models",
+    "topics": [
+      "ai",
+      "bolt",
+      "cluely",
+      "copilot",
+      "cursor",
+      "cursorai",
+      "devin",
+      "github-copilot"
+    ],
+    "stargazers_count": 145308,
+    "forks_count": 34484,
+    "language": "",
+    "html_url": "https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools",
+    "owner": {
+      "login": "x1xhlol",
+      "avatar_url": "https://avatars.githubusercontent.com/u/185671340?v=4"
+    },
+    "updated_at": "2026-12-30T03:07:22Z",
+    "pushed_at": "2026-10-12T15:19:01Z",
+    "created_at": "2025-03-05T16:38:29Z",
+    "license": "GPL-3.0",
+    "homepage": "",
+    "titleZh": "AI 工具提示词合集",
+    "descZh": "收集 Augment Code、Cursor、Devin 等热门 AI 编程工具的完整系统提示词。"
+  },
+  {
+    "id": 1266797999,
+    "name": "ponytail",
+    "full_name": "DietrichGebert/ponytail",
+    "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+    "topics": [
+      "agent-skills",
+      "ai-agents",
+      "claude",
+      "claude-code",
+      "claude-code-plugin",
+      "cursor-rules",
+      "developer-tools",
+      "llm"
+    ],
+    "stargazers_count": 221982,
+    "forks_count": 13229,
+    "language": "JavaScript",
+    "html_url": "https://github.com/DietrichGebert/ponytail",
+    "owner": {
+      "login": "DietrichGebert",
+      "avatar_url": "https://avatars.githubusercontent.com/u/137048761?v=4"
+    },
+    "updated_at": "2026-12-30T03:10:29Z",
+    "pushed_at": "2026-12-14T17:44:57Z",
+    "created_at": "2026-06-12T00:52:37Z",
+    "license": "MIT",
+    "homepage": "https://ponytail.dev",
+    "titleZh": "让 AI 懒一点写代码",
+    "descZh": "让 AI 代理像最懒的资深程序员一样思考：最好的代码就是不用写的代码。"
+  },
+  {
+    "id": 1200597263,
+    "name": "graphify",
+    "full_name": "Graphify-Labs/graphify",
+    "description": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store.",
+    "topics": [
+      "ai-agents",
+      "antigravity",
+      "ast",
+      "claude-code",
+      "code-analysis",
+      "code-search",
+      "codex",
+      "cursor"
+    ],
+    "stargazers_count": 166572,
+    "forks_count": 16102,
+    "language": "Python",
+    "html_url": "https://github.com/Graphify-Labs/graphify",
+    "owner": {
+      "login": "Graphify-Labs",
+      "avatar_url": "https://avatars.githubusercontent.com/u/297659074?v=4"
+    },
+    "updated_at": "2026-12-30T03:07:18Z",
+    "pushed_at": "2026-12-29T23:56:56Z",
+    "created_at": "2026-04-03T15:49:07Z",
+    "license": "Apache-2.0",
+    "homepage": "graphify.com",
+    "titleZh": "代码库知识图谱",
+    "descZh": "把代码、文档、SQL 和 PDF 变成可查询的知识图谱，方便 AI 理解你的项目。"
+  },
+  {
+    "id": 1211139949,
+    "name": "archify",
+    "full_name": "tt-a1i/archify",
+    "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
+    "topics": [
+      "agent-skills",
+      "ai-agents",
+      "architecture-diagram",
+      "claude-code",
+      "claude-skills",
+      "code-analysis",
+      "codex",
+      "coding-agents"
+    ],
+    "stargazers_count": 115474,
+    "forks_count": 7946,
+    "language": "JavaScript",
+    "html_url": "https://github.com/tt-a1i/archify",
+    "owner": {
+      "login": "tt-a1i",
+      "avatar_url": "https://avatars.githubusercontent.com/u/53142663?v=4"
+    },
+    "updated_at": "2026-12-30T03:09:36Z",
+    "pushed_at": "2026-12-29T20:57:50Z",
+    "created_at": "2026-04-15T05:27:37Z",
+    "license": "Apache-2.0",
+    "homepage": "https://archify.si",
+    "titleZh": "一键生成架构图",
+    "descZh": "把想法、计划或代码库变成交互式图表或单页说明，支持十种图表类型。"
+  },
+  {
+    "id": 771302083,
+    "name": "OpenHands",
+    "full_name": "OpenHands/OpenHands",
+    "description": "🙌 OpenHands: AI-Driven Development",
+    "topics": [
+      "agent",
+      "artificial-intelligence",
+      "chatgpt",
+      "claude-ai",
+      "cli",
+      "developer-tools",
+      "gpt",
+      "llm"
+    ],
+    "stargazers_count": 96680,
+    "forks_count": 13041,
+    "language": "TypeScript",
+    "html_url": "https://github.com/OpenHands/OpenHands",
+    "owner": {
+      "login": "OpenHands",
+      "avatar_url": "https://avatars.githubusercontent.com/u/225919603?v=4"
+    },
+    "updated_at": "2026-12-30T03:10:33Z",
+    "pushed_at": "2026-12-29T16:20:36Z",
+    "created_at": "2024-03-13T03:33:31Z",
+    "license": "MIT",
+    "homepage": "https://openhands.dev",
+    "titleZh": "AI 自主编程助手",
+    "descZh": "开源的 AI 驱动开发工具，让智能体帮你写代码、修 bug 和完成开发任务。"
+  },
+  {
+    "id": 90796663,
+    "name": "puppeteer",
+    "full_name": "puppeteer/puppeteer",
+    "description": "JavaScript API for Chrome and Firefox",
+    "topics": [
+      "automation",
+      "chrome",
+      "chromium",
+      "developer-tools",
+      "firefox",
+      "headless-chrome",
+      "node-module",
+      "testing"
+    ],
+    "stargazers_count": 96013,
+    "forks_count": 9600,
+    "language": "TypeScript",
+    "html_url": "https://github.com/puppeteer/puppeteer",
+    "owner": {
+      "login": "puppeteer",
+      "avatar_url": "https://avatars.githubusercontent.com/u/6906516?v=4"
+    },
+    "updated_at": "2026-12-30T02:42:46Z",
+    "pushed_at": "2026-12-29T16:17:58Z",
+    "created_at": "2017-05-09T22:16:13Z",
+    "license": "Apache-2.0",
+    "homepage": "https://pptr.dev",
+    "titleZh": "浏览器自动化工具",
+    "descZh": "通过 JavaScript 控制 Chrome 和 Firefox，适合做网页抓取、测试和自动化。"
+  },
+  {
+    "id": 1139971460,
+    "name": "rtk",
+    "full_name": "rtk-ai/rtk",
+    "description": "CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies",
+    "topics": [
+      "agentic-coding",
+      "ai-coding",
+      "anthropic",
+      "claude-code",
+      "cli",
+      "command-line-tool",
+      "cost-reduction",
+      "developer-tools"
+    ],
+    "stargazers_count": 91733,
+    "forks_count": 5970,
+    "language": "Rust",
+    "html_url": "https://github.com/rtk-ai/rtk",
+    "owner": {
+      "login": "rtk-ai",
+      "avatar_url": "https://avatars.githubusercontent.com/u/258253854?v=4"
+    },
+    "updated_at": "2026-12-30T03:08:33Z",
+    "pushed_at": "2026-12-29T15:30:20Z",
+    "created_at": "2026-01-22T16:54:16Z",
+    "license": "Apache-2.0",
+    "homepage": "https://www.rtk-ai.app",
+    "titleZh": "省 90% token 的命令行代理",
+    "descZh": "命令行代理工具，可把常用开发命令的大模型 token 消耗降低 60% 到 90%。"
+  },
+  {
+    "id": 1078079172,
+    "name": "awesome-claude-skills",
+    "full_name": "ComposioHQ/awesome-claude-skills",
+    "description": "A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows",
+    "topics": [
+      "agent-skills",
+      "ai-agents",
+      "antigravity",
+      "automation",
+      "claude",
+      "claude-code",
+      "codex",
+      "composio"
+    ],
+    "stargazers_count": 82477,
+    "forks_count": 10646,
+    "language": "Python",
+    "html_url": "https://github.com/ComposioHQ/awesome-claude-skills",
+    "owner": {
+      "login": "ComposioHQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/128464815?v=4"
+    },
+    "updated_at": "2026-12-30T02:46:52Z",
+    "pushed_at": "2026-09-18T07:16:11Z",
+    "created_at": "2025-10-17T07:15:01Z",
+    "license": "",
+    "homepage": "",
+    "titleZh": "Claude 技能资源合集",
+    "descZh": "精选 Claude Skills 与相关工具和教程，帮你定制自己的 Claude 工作流。"
+  },
+  {
+    "id": 203587744,
+    "name": "hoppscotch",
+    "full_name": "hoppscotch/hoppscotch",
+    "description": "Open-Source API Development Ecosystem • https://hoppscotch.io • Offline, On-Prem & Cloud • Web, Desktop & CLI • Open-Source Alternative to Postman, Insomnia",
+    "topics": [
+      "api",
+      "api-client",
+      "api-rest",
+      "api-testing",
+      "developer-tools",
+      "graphql",
+      "http",
+      "http-client"
+    ],
+    "stargazers_count": 81255,
+    "forks_count": 6359,
+    "language": "TypeScript",
+    "html_url": "https://github.com/hoppscotch/hoppscotch",
+    "owner": {
+      "login": "hoppscotch",
+      "avatar_url": "https://avatars.githubusercontent.com/u/56705483?v=4"
+    },
+    "updated_at": "2026-12-30T02:49:17Z",
+    "pushed_at": "2026-12-28T13:55:09Z",
+    "created_at": "2019-08-21T13:15:24Z",
+    "license": "MIT",
+    "homepage": "https://hoppscotch.io",
+    "titleZh": "开源 API 调试工具",
+    "descZh": "开源接口开发平台，支持网页、桌面和命令行，可离线使用，是 Postman 的替代品。"
+  },
+  {
+    "id": 753490180,
+    "name": "daytona",
+    "full_name": "daytonaio/daytona",
+    "description": "Daytona is a Secure and Elastic Infrastructure for Running AI-Generated Code",
+    "topics": [
+      "agentic-workflow",
+      "ai",
+      "ai-agents",
+      "ai-runtime",
+      "ai-sandboxes",
+      "code-execution",
+      "code-interpreter",
+      "developer-tools"
+    ],
+    "stargazers_count": 71032,
+    "forks_count": 5618,
+    "language": "",
+    "html_url": "https://github.com/daytonaio/daytona",
+    "owner": {
+      "login": "daytonaio",
+      "avatar_url": "https://avatars.githubusercontent.com/u/130513197?v=4"
+    },
+    "updated_at": "2026-12-30T02:56:17Z",
+    "pushed_at": "2026-07-24T07:12:07Z",
+    "created_at": "2024-02-06T08:21:20Z",
+    "license": "",
+    "homepage": "https://daytona.io",
+    "titleZh": "运行 AI 代码的沙箱",
+    "descZh": "安全、弹性的基础设施，用来隔离运行和测试 AI 生成的代码。"
+  },
+  {
+    "id": 1238120057,
+    "name": "i-have-adhd",
+    "full_name": "ayghri/i-have-adhd",
+    "description": "A skill to stop your coding agent from burying the answer. ADHD-friendly output.",
+    "topics": [
+      "adhd",
+      "claude-",
+      "claude-code-plugin",
+      "claude-skills",
+      "developer-tools",
+      "productivity"
+    ],
+    "stargazers_count": 68168,
+    "forks_count": 4024,
+    "language": "Python",
+    "html_url": "https://github.com/ayghri/i-have-adhd",
+    "owner": {
+      "login": "ayghri",
+      "avatar_url": "https://avatars.githubusercontent.com/u/32200675?v=4"
+    },
+    "updated_at": "2026-12-30T03:00:45Z",
+    "pushed_at": "2026-12-10T06:09:59Z",
+    "created_at": "2026-05-13T20:42:06Z",
+    "license": "MIT",
+    "homepage": "",
+    "titleZh": "不绕弯子的 AI 输出技能",
+    "descZh": "让编程代理不要藏着答案，用更简洁、更直接的方式输出结果。"
+  },
+  {
+    "id": 71948498,
+    "name": "localstack",
+    "full_name": "localstack/localstack",
+    "description": "💻 A fully functional local AWS cloud stack. Develop and test your cloud & Serverless apps offline",
+    "topics": [
+      "aws",
+      "cloud",
+      "continuous-integration",
+      "developer-tools",
+      "localstack",
+      "python",
+      "testing"
+    ],
+    "stargazers_count": 65073,
+    "forks_count": 4818,
+    "language": "Python",
+    "html_url": "https://github.com/localstack/localstack",
+    "owner": {
+      "login": "localstack",
+      "avatar_url": "https://avatars.githubusercontent.com/u/28732122?v=4"
+    },
+    "updated_at": "2026-12-29T23:30:34Z",
+    "pushed_at": "2026-03-23T08:52:01Z",
+    "created_at": "2016-10-25T23:48:03Z",
+    "license": "",
+    "homepage": "https://localstack.cloud",
+    "titleZh": "本地 AWS 云环境",
+    "descZh": "在本机跑起完整的 AWS 云服务栈，离线开发和测试云应用与无服务器程序。"
+  },
+  {
+    "id": 291137,
+    "name": "ohmyzsh",
+    "full_name": "ohmyzsh/ohmyzsh",
+    "description": "🙃 A delightful, community-driven framework for managing your zsh configuration. Built by 2,600+ contributors, with hundreds of plugins (git, rails, laravel, node, python, docker, kubectl, aws, and more), themes to spice up your terminal, and automatic updates to keep your command line feeling like home.",
+    "topics": [
+      "cli",
+      "cli-app",
+      "oh-my-zsh",
+      "oh-my-zsh-plugin",
+      "oh-my-zsh-theme",
+      "ohmyzsh",
+      "plugin-framework",
+      "plugins"
+    ],
+    "stargazers_count": 191817,
+    "forks_count": 26468,
+    "language": "Shell",
+    "html_url": "https://github.com/ohmyzsh/ohmyzsh",
+    "owner": {
+      "login": "ohmyzsh",
+      "avatar_url": "https://avatars.githubusercontent.com/u/22552083?v=4"
+    },
+    "updated_at": "2026-12-30T02:42:53Z",
+    "pushed_at": "2026-12-29T10:57:09Z",
+    "created_at": "2009-08-28T18:15:37Z",
+    "license": "MIT",
+    "homepage": "https://ohmyz.sh",
+    "titleZh": "zsh 配置管理框架",
+    "descZh": "社区驱动的 zsh 配置框架，内置数百个插件和漂亮主题，让终端更好用。"
+  },
+  {
+    "id": 231283452,
+    "name": "excalidraw",
+    "full_name": "excalidraw/excalidraw",
+    "description": "Virtual whiteboard for sketching hand-drawn like diagrams",
+    "topics": [
+      "canvas",
+      "collaboration",
+      "diagrams",
+      "drawing",
+      "hacktoberfest",
+      "productivity",
+      "whiteboard"
+    ],
+    "stargazers_count": 138316,
+    "forks_count": 16798,
+    "language": "TypeScript",
+    "html_url": "https://github.com/excalidraw/excalidraw",
+    "owner": {
+      "login": "excalidraw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/59452120?v=4"
+    },
+    "updated_at": "2026-12-30T03:10:15Z",
+    "pushed_at": "2026-12-28T10:51:00Z",
+    "created_at": "2020-01-02T01:04:43Z",
+    "license": "MIT",
+    "homepage": "https://excalidraw.com",
+    "titleZh": "手绘风在线白板",
+    "descZh": "免费开源的虚拟白板，随手画出像手绘一样的流程图、架构图和草图。"
+  },
+  {
+    "id": 164140756,
+    "name": "Files",
+    "full_name": "files-community/Files",
+    "description": "A modern file manager that helps users organize their files and folders.",
+    "topics": [
+      "alternatives",
+      "csharp",
+      "customization",
+      "developer-tools",
+      "dotnet",
+      "file-manager",
+      "files",
+      "fluent"
+    ],
+    "stargazers_count": 47622,
+    "forks_count": 3112,
+    "language": "C#",
+    "html_url": "https://github.com/files-community/Files",
+    "owner": {
+      "login": "files-community",
+      "avatar_url": "https://avatars.githubusercontent.com/u/65931357?v=4"
+    },
+    "updated_at": "2026-12-30T02:51:46Z",
+    "pushed_at": "2026-12-30T02:44:44Z",
+    "created_at": "2019-01-04T18:19:14Z",
+    "license": "MIT",
+    "homepage": "https://files.community",
+    "titleZh": "现代 Windows 文件管理器",
+    "descZh": "界面现代的 Windows 文件管理器，帮你更高效地整理文件、标签和文件夹。"
+  },
+  {
+    "id": 663900193,
+    "name": "yazi",
+    "full_name": "sxyazi/yazi",
+    "description": "💥 Blazing fast terminal file manager written in Rust, based on async I/O.",
+    "topics": [
+      "android",
+      "asyncio",
+      "cli",
+      "command-line",
+      "concurrency",
+      "cross-platform",
+      "developer-tools",
+      "file-explorer"
+    ],
+    "stargazers_count": 44388,
+    "forks_count": 1099,
+    "language": "Rust",
+    "html_url": "https://github.com/sxyazi/yazi",
+    "owner": {
+      "login": "sxyazi",
+      "avatar_url": "https://avatars.githubusercontent.com/u/17523360?v=4"
+    },
+    "updated_at": "2026-12-30T02:08:30Z",
+    "pushed_at": "2026-12-29T15:56:16Z",
+    "created_at": "2023-07-08T11:45:55Z",
+    "license": "MIT",
+    "homepage": "https://yazi-rs.github.io",
+    "titleZh": "极速终端文件管理器",
+    "descZh": "用 Rust 编写、基于异步 IO 的终端文件管理器，速度飞快，支持预览。"
+  }
+];
